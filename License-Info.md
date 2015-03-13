@@ -1,4 +1,4 @@
-#summary Walkthrough of how to install the project
+###### Walkthrough of how to install the project
 
 # Introduction
  * pyNastran is a very easy package to install once you have the required Python modules.  It's a pure Python package so no one should really be having too many problems.
