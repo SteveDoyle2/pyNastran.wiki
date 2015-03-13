@@ -39,23 +39,25 @@ This is how the version 0.4 OP2 reading software works.  Make sure you install t
 
 ## Results Table
 The following tables are supported, unless otherwise stated.
-|| *Result Type*      || *BDF Line*        || *F06/OP2 Table* ||
-|| Displacement       || DISPLACEMENT=ALL  || OUG  ||
-|| Velocity           || VELOCITY=ALL      || OUG  ||
-|| Acceleration       || ACCELERATION=ALL  || OUG  ||
-|| Eigenvector        || DISPLACEMENT/VECTOR=ALL  || OUG  ||
-|| Temperature        || THERMAL=ALL       || OUG  ||
-|| Eigenvalue Order   || ESE=ALL           || LAMA ||
-|| SPC Forces         || SPCFORCES=ALL     || OQG  ||
-|| MPC Forces         || MPCFORCES=ALL     || OQG  ||
-|| Grid Point Forces  || GPFORCE=ALL       || OGF  ||
-|| Applied Forces     || ???               || OGP  ||
-|| Load Vector        || ???               || OGP  ||
-|| Stress             || STRESS=ALL        || OES  ||
-|| Strain             || STRAIN=ALL        || OES  ||
-|| Element Strain Energy || ESE=ALL ???    || OEE  ||
-|| Forces             || FORCE/ELFORCE=ALL || OEF (not supported)  ||
-|| Heat Flux          || FLUX=ALL          || OEF (not supported)  ||
+
+ Result Type | BDF Line | F06/OP2 Table
+ ----------- | -------- | --------------
+ Displacement       | DISPLACEMENT=ALL  | OUG 
+ Velocity           | VELOCITY=ALL      | OUG 
+ Acceleration       | ACCELERATION=ALL  | OUG  
+ Eigenvector        | DISPLACEMENT/VECTOR=ALL  | OUG 
+ Temperature        | THERMAL=ALL       | OUG 
+ Eigenvalue Order   | ESE=ALL           | LAMA
+ SPC Forces         | SPCFORCES=ALL     | OQG 
+ MPC Forces         | MPCFORCES=ALL     | OQG 
+ Grid Point Forces  | GPFORCE=ALL       | OGF 
+ Applied Forces     | ???               | OGP 
+ Load Vector        | ???               | OGP 
+ Stress             | STRESS=ALL        | OES 
+ Strain             | STRAIN=ALL        | OES 
+ Element Strain Energy | ESE=ALL ???    | OEE  
+ Forces             | FORCE/ELFORCE=ALL | OEF (not supported)
+ Heat Flux          | FLUX=ALL          | OEF (not supported) 
 
 
 # Making an OP2
@@ -108,7 +110,7 @@ optional arguments:
 
 # Using the OP2 Reader 
 
-```
+```python
 from pyNastran.op2.op2 import OP2
 
 op2Obj = OP2('fem.op2', makeGeom=False, debug=False, log=None)
@@ -184,7 +186,7 @@ EID     eType     strains
 # Static Table
 All static tables follow this format, so if you can access results from this example, you can access results from any static table.  
 
-```
+```python
 iSubcase = 1
 ---ISOTROPIC PLATE STRESS---
 EID     eType   nodeID  iLayer  curvature        oxx        oyy        txy     majorP     minorP   maxShear 
@@ -240,7 +242,7 @@ isTransient = stressSubcase1.isTransient # returns True/False
 
 ```
 # Transient Table
-```
+```python
 
 # If stress looked like this instead...
 ---ISOTROPIC PLATE STRESS---
@@ -284,7 +286,7 @@ for iSubcase,stressCase in op2Obj.plateStress.items():
 
 ```
 # More Result Tables
-```
+```python
 
 iSubcase = 1
 ---COMPOSITE PLATE STRESS---
