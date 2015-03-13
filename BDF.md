@@ -5,7 +5,7 @@
 This section discusses the BDF class and how to use it.  Make sure you read the CrossReferencing and the DeveloperDocs sections.
 
 # Basic Usage
-```
+```python
 from pyNastran.bdf.bdf import BDF
 
 mesh = BDF(debug=True,log=None)
@@ -24,11 +24,14 @@ node100 = ['GRID',id,cp,x,y,z,cd,ps,seid]
 mesh.add_card(node100,'GRID')  # adds the new GRID card to the bdf
 
 mesh.readBDF(bdfFileIn,includeDir=None,xref=True) # reads the bdf
-#includeDir lets you append path information onto the include files
-#xref=True links up nodes, elements, properties, materials to make it easier to reference data
+# includeDir lets you append path information onto the include files
+# xref=True links up nodes, elements, properties, materials
+# to make it easier to reference data
 
 mesh.writeBDF(bdfFileOut) # writes the bdf
-mesh.writeBDFAsPatran(bdfFileOut2) # writes the bdf with the properties and elements interspersed
+
+# writes the bdf with the properties and elements interspersed
+mesh.writeBDFAsPatran(bdfFileOut2) 
 
 
 c1 = mesh.Coord(1) # gets coordinate system 1
@@ -41,7 +44,9 @@ print n1.cp         # gets the Cp coordinate card
 print n1.Cp()       # gets the Cp ID
 print n1.cd         # gets the Cd coordinate card
 print n1.Cd()       # gets the Cd ID
-print n1.Position() # gets the position of the node in the global coordinate system (CORD2R.id=0)
+
+# gets the position of the node in the global coordinate system (CORD2R.id=0)
+print n1.Position() 
 
 
 e1 = mesh.Element(1) # gets element 1
@@ -76,7 +81,7 @@ print m.G()   # calculated based on E, nu
 Check out the DeveloperDocs for more detail on the specific method that was implemented in the various examples.
 
 ## 1.  Print all the Grid details (Nodes, Coords) to an Output File
-```
+```python
 from pyNastran.bdf.bdf import BDF
 
 model = BDF()
@@ -109,7 +114,7 @@ f.write(model.write_coords())
 ```
 
 ## 2.  Print the Element ID and associated Node and Property to an Output File
-```
+```python
 # note this skips rigidElements
 
 # Method 1 - using objects
@@ -128,7 +133,7 @@ f.write(model.write_properties())
 ```
 
 ## 3.  Print the Element ID and its Configuration (e.g. CQUAD4, CTRIA3, etc.) to an Output File
-```
+```python
 # note this skips rigidElements
 
 # Method 1 - using objects
@@ -138,7 +143,7 @@ for eid,element in sorted(model.elements.items()):
 ```
 
 ## 4.  Given a Node, get the Elements Attached to that Node
-```
+```python
 # assume node 8101
 nidToEidsMap = model.getNodeIDToElementIDsMap() # doesnt support 0d/1d elements yet
 eids = nidToEidsMap[8101]
@@ -153,7 +158,7 @@ print "elements =\n ",elements
 ```
 
 ## 5.  Creating a List of Elements based on a Property ID
-```
+```python
 # assume pid=5
 pidToEidsMap = model.getPropertyIDToElementIDsMap()
 eids5  = pidToEidsMap[5]
@@ -169,7 +174,7 @@ for eid in eids10:
 ```
 
 ## 6.  Create a List of Elements based on a Material ID
-```
+```python
 # assume you want the eids for material 10
 pidToEidsMap = model.getPropertyIDToElementIDsMap()
 midToPidsMap = model.getMaterialIDToPropertyIDsMap()
