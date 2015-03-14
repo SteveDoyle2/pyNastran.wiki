@@ -50,8 +50,7 @@ Options:
 The **solidBending.bdf** and **solidBending.op2** files have been included as examples that work in the GUI.  They are inside the "models" folder (at the same level as setup.py).
 
 # Features
- * Nastran, Panair, Cart3d, STL, Usm3d support
-   * limited results support
+ * limited results support
  * Command line interface
  * Scripting capability
  * Take a Screenshot (menu/button/keyboard)
@@ -79,6 +78,35 @@ GUI commands are logged to the window with their call signature.  Users may then
 
 ### Versioning Note
 The GUI download is typically newer than the latest release version.
+
+## Additional Formats
+
+The following results are supported:
+   * **Nastran** ASCII input (\*.bdf, \*.nas, \*.dat, \*.pch); binary output (\*.op2)
+     * real results only (no complex data)
+     * stress, strain (centroidal)
+     * displacement, eigenvector, temperature, SPC forces, MPC forces, load vector, (nodal)
+   * **Cart3d** ASCII/binary input (\*.tri); ASCII output (\*.triq)
+     * Node ID (nodal)
+     * Element ID (centroidal)
+     * Region (centroidal)
+     * Cp, p, U, V, W, E, rho, rhoU, rhoV, rhoW, rhoE, Mach (centroidal/nodal)
+     * Normal X/Y/Z (nodal/centroidal)
+   * **LaWGS** input (\*.wgs)
+   * **Panair** input (\*.inp); output (agps, \*.out)
+     * Patch ID
+     * Normal X/Y/Z
+     * Centroid X/Y/Z (centroidal)
+     * Area (centroidal)
+     * Node X/Y/Z (nodal)
+     * Cp (nodal/centroidal)
+   * **STL** ASCII/binary input (\*.stl)
+     * Normal X/Y/Z
+   * **Tetgen** input (\*.smesh)
+   * **Usm3d** surface input (\*.front, \*.cogsg); volume input (\*.cogsg); volume output (\*.flo)
+     * Boundary Condition Region (centroidal)
+     * Node ID (nodal)
+     * Cp, Mach, T, U, V, W, p, rhoU (nodal)
 
 ### Graphical Issues
 You'll have the best performance if you run the GUI on Windows with an new NVIDIA graphics card and on a desktop.
