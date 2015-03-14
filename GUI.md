@@ -21,6 +21,10 @@ attempt 3
 
 [![GUI](https://github.com/SteveDoyle2/pynastran/tree/master/pyNastran/gui/qt.png)](https://github.com/SteveDoyle2/pynastran/tree/master/pyNastran/gui/qt.png)
 
+attempt 4
+
+![GUI](https://github.com/SteveDoyle2/pynastran/tree/master/pyNastran/gui/qt.png)
+
 # Running the GUI
 On the command line:
 
