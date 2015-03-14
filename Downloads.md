@@ -19,6 +19,6 @@
  * [v0.1.0_patch Python 2.7](https://pynastran.googlecode.com/files/elements.py)
  * [v0.1.0 Python 2.7](https://pynastran.googlecode.com/files/pyNastran_v0.1.0.r92.zip)
 
-If the software is compatible with other versions of Python, please let me know.  In general, the software is tested against the latest version of Python 2.7 and Python 3.x.
+If the software is compatible with other versions of Python, please let me know.  In general, the software is tested against the latest version of Python 2.7 and Python 3.x.  Alternatively, if you can build an exe of the GUI on Mac/Linux, please let me know so we can upload it.
 
 For information on how to install the latest version, please see the [Installation](https://github.com/SteveDoyle2/pynastran/wiki/Installation) guide.
