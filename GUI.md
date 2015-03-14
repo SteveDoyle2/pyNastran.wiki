@@ -17,6 +17,10 @@ attempt 2
 
  <img src="https://github.com/SteveDoyle2/pynastran/tree/master/pyNastran/gui/qt.png" alt="https://github.com/SteveDoyle2/pynastran/tree/master/pyNastran/gui/qt.png" height="42" width="42"> 
 
+attempt 3
+
+[![GUI](https://github.com/SteveDoyle2/pynastran/tree/master/pyNastran/gui/qt.png)](https://github.com/SteveDoyle2/pynastran/tree/master/pyNastran/gui/qt.png)
+
 # Running the GUI
 On the command line:
 
