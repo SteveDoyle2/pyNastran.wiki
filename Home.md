@@ -21,7 +21,7 @@ A simple [GUI](https://github.com/SteveDoyle2/pynastran/wiki/GUI) has been devel
  * [OP4](https://github.com/SteveDoyle2/pynastran/wiki/OP4) dense matrix reading
  * [GUI](https://github.com/SteveDoyle2/pynastran/wiki/GUI) for displaying a BDF and OP2 stresses
  * About 180 supported BDF cards; some with methods (e.g. mass, area, volume, centroid, thickness, length, nsm)
- * [install](https://github.com/SteveDoyle2/pynastran/wiki/InstallationGuide) script
+ * [install](https://github.com/SteveDoyle2/pynastran/wiki/Installation) script
  * automated [documentation](https://github.com/SteveDoyle2/pynastran/wiki/DeveloperDocs) using Doxygen
  * list of <A href="https://github.com/SteveDoyle2/pynastran/blob/v0.6/dev/bdf_readWrite.txt">BDF cards</A>
  * list of <A href="https://github.com/SteveDoyle2/pynastran/blob/v0.6/dev/op2_reading.txt">OP2 Tables</A>
