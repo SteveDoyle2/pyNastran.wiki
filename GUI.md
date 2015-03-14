@@ -11,8 +11,11 @@ If you're using Python 3.x, the GUI will **not** work because [VTK](http://www.v
 
 The Graphical User Interface (GUI) looks like:
 
-![GUI](https://github.com/SteveDoyle2/pynastran/tree/master/pyNastran/gui/qt.png)
+![GUI](https://github.com/SteveDoyle2/pynastran/tree/master/pyNastran/gui/qt.png "This is a title")
 
+attempt 2
+
+ <img src="https://github.com/SteveDoyle2/pynastran/tree/master/pyNastran/gui/qt.png" alt="https://github.com/SteveDoyle2/pynastran/tree/master/pyNastran/gui/qt.png" height="42" width="42"> 
 
 # Running the GUI
 On the command line:
@@ -77,7 +80,10 @@ The **solidBending.bdf** and **solidBending.op2** files have been included as ex
 # Scripting 
 GUI commands are logged to the window with their call signature.  Users may then use a custom Python script to take many pictures, show the sub-caero panels, etc.  A sample CAERO script that shows individual CAERO subpanels (instead of just the outline of the CAERO panel) is provided with the download.
 
-## Graphical Issues 
+### Versioning Note
+The GUI download is typically newer than the latest release version.
+
+### Graphical Issues
 You'll have the best performance if you run the GUI on Windows with an new NVIDIA graphics card and on a desktop.
 
 If you're having issues, you should update the driver for your graphics card, especially if you have a laptop or Radeon card. For a desktop machine, go to the web site of the manufacturer of the graphics card. For a laptop, you should normally go to the web site of the laptop manufacturer, though for NVIDIA you may now find a newer driver available from NVIDIA.
