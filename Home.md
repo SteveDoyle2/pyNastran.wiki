@@ -20,7 +20,7 @@ A simple [GUI](https://github.com/SteveDoyle2/pynastran/wiki/GUI) has been devel
  * [OP2](https://github.com/SteveDoyle2/pynastran/wiki/OP2) reading, F06 writing
  * [OP4](https://github.com/SteveDoyle2/pynastran/wiki/OP4) dense matrix reading
  * [GUI](https://github.com/SteveDoyle2/pynastran/wiki/GUI) for displaying a BDF and OP2 stresses
- * About 180 supported BDF cards; some with methods (e.g. mass, area, volume, centroid, thickness, length, nsm)
+ * About 210 supported BDF cards; some with methods (e.g. mass, area, volume, centroid, thickness, length, nsm)
  * [install](https://github.com/SteveDoyle2/pynastran/wiki/Installation) script
  * automated [documentation](https://github.com/SteveDoyle2/pynastran/wiki/DeveloperDocs) using Doxygen
  * list of <A href="https://github.com/SteveDoyle2/pynastran/blob/v0.6/dev/bdf_readWrite.txt">BDF cards</A>
@@ -35,11 +35,10 @@ A simple [GUI](https://github.com/SteveDoyle2/pynastran/wiki/GUI) has been devel
  * Show Element Edges (using command line argument)
 
 ## BDF Features
- * 210 BDF Cards stored in "card objects"
  * "Card Objects" store relevant card data (entries are typically the same as the QRG) and when printed, automatically print in Nastran small field format (8-character fields)
  * reading/editing methods for case control decks
- * add/delete methods for subcases, nodes, elements, properties, loads, SPCs/MPCs, spoints, case control deck and more...
- * automatic checks so you don't overwrite nodes and stuff like that
+ * add/delete methods for subcases, nodes, elements, properties, loads, SPCs/MPCs, spoints, case control deck, etc.
+ * automatic checks so you don't overwrite nodes, define negative non-structural mass, use a float for a node ID, etc.
  * INCLUDE file support
  * small/large/mixed field, tabs, and CSV formatted lines supported
 
