@@ -11,19 +11,8 @@ If you're using Python 3.x, the GUI will **not** work because [VTK](http://www.v
 
 The Graphical User Interface (GUI) looks like:
 
-![GUI](https://github.com/SteveDoyle2/pynastran/tree/master/pyNastran/gui/qt.png "This is a title")
-
-attempt 2
-
- <img src="https://github.com/SteveDoyle2/pynastran/tree/master/pyNastran/gui/qt.png" alt="https://github.com/SteveDoyle2/pynastran/tree/master/pyNastran/gui/qt.png" height="42" width="42"> 
-
-attempt 3
-
 [![GUI](https://github.com/SteveDoyle2/pynastran/tree/master/pyNastran/gui/qt.png)](https://github.com/SteveDoyle2/pynastran/tree/master/pyNastran/gui/qt.png)
 
-attempt 4
-
-![GUI](https://github.com/SteveDoyle2/pynastran/tree/master/pyNastran/gui/qt.png)
 
 # Running the GUI
 On the command line:
