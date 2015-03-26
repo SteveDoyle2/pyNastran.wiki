@@ -81,8 +81,7 @@ For example, a model with CAERO elements:
 
 ![GUI](https://github.com/SteveDoyle2/pynastran/blob/v0.7/pyNastran/gui/caero.png)
 
-
-can us the script:
+can use the script:
 ```
 self.show_cid = [1, 110000]
 self.is_sub_panels = True
@@ -91,7 +90,7 @@ and is called using:
 ```
 pyNastranGUI -f nastran -i bwb.bdf --script script.py
 ```
-which creates (after a few clicks of "Reload model" to set the variables properly):
+which creates (after a few clicks of "Reload model" to set the variables properly or more scripting):
 
 ![GUI](https://github.com/SteveDoyle2/pynastran/blob/v0.7/pyNastran/gui/caero_subpanels.png)
 
