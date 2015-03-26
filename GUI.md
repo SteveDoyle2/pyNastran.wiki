@@ -11,8 +11,9 @@ If you're using Python 3.x, the GUI will **not** work because [VTK](http://www.v
 
 The Graphical User Interface (GUI) looks like:
 
-[![GUI](https://github.com/SteveDoyle2/pynastran/tree/master/pyNastran/gui/qt.png)](https://github.com/SteveDoyle2/pynastran/tree/master/pyNastran/gui/qt.png)
+![GUI](https://github.com/SteveDoyle2/pynastran/blob/master/pyNastran/gui/qt.png)
 
+The v0.7 GUI (coming soon) will also have a sidebar and transient support.  Until then, the Control+L option will cycle results for static cases.
 
 # Running the GUI
 On the command line:
@@ -75,6 +76,26 @@ The **solidBending.bdf** and **solidBending.op2** files have been included as ex
 
 # Scripting 
 GUI commands are logged to the window with their call signature.  Users may then use a custom Python script to take many pictures, show the sub-caero panels, etc.  A sample CAERO script that shows individual CAERO subpanels (instead of just the outline of the CAERO panel) is provided with the download.
+
+For example, a model with CAERO elements:
+
+![GUI](https://github.com/SteveDoyle2/pynastran/blob/v0.7/pyNastran/gui/caero.png)
+
+
+can us the script:
+```
+self.show_cid = [1, 110000]
+self.is_sub_panels = True
+```
+and is called using:
+```
+pyNastranGUI -f nastran -i bwb.bdf --script script.py
+```
+which creates (after a few clicks of "Reload model" to set the variables properly):
+
+![GUI](https://github.com/SteveDoyle2/pynastran/blob/v0.7/pyNastran/gui/caero_subpanels.png)
+
+Scripting may be used to call any function in the GUI class.  This includes dynamically loading geometry/results, changing results, taking screenshots, rotating the model, etc.  Most of these commands are written to the `COMMAND` output.
 
 ### Versioning Note
 The GUI download is typically newer than the latest release version.
