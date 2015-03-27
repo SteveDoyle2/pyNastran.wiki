@@ -1,41 +1,50 @@
 ###### Usage of the Op2 Reader
 
+
+## This page is very out of date...and will be updated slowly.
+
 # Introduction
 
-This is how the version 0.4 OP2 reading software works.  Make sure you install the software first!  See InstallationGuide for instructions.
+This is how the version 0.6-0.7 OP2 reading software works.  Make sure you install the software first!  See [Installation](https://github.com/SteveDoyle2/pyNastran/wiki/Installation) Guide for instructions.
 
-# Features
+# v0.7 Features
  * multiple subcases
- * ability to set list of subcases to extract using setSubcases
- * extract specific times from a transient solution using setTransientTimes
+ * ability to set list of subcases to extract using set_subcases
+ * extract specific times from a transient solution using set_transient_times
+ * optional vectorization of data arrays to cut memory usage by ~75%
  * lots of transient/static results
    * displacements (real/complex)
    * temperature
    * eigenvectors (real/complex)
    * SPC/MPC Forces (real/complex)
    * linear stress/strain
-      * spring (CELASi)
-      * rod (CROD, CONROD)
-      * beam (CBEAM)
-      * plate (CQUAD4 bilinear, CQUAD4 centroidal, CTRIA3)
+      * real/complex spring (CELASi)
+      * real/complex rod (CROD, CONROD, CTUBE)
+      * real/complex bar (CBAR)
+      * real/complex beam (CBEAM)
+      * real/complex shear (CSHEAR)
+      * real/complex bush (CBUSH, CBUSH1D)
+      * real/complex plate (CQUAD4 bilinear, CQUAD4 centroidal, CTRIA3, CTRIA6, CQUAD8, CQUAD, CTRIAR, CQUADR)
         * maxShear/vonMises, fiberDistance/plateCurvature support
-      * composite plate (CQUAD4 centroidal, CTRIA3)
+      * real/complex composite plate (CQUAD4 centroidal, CTRIA3, CTRIA6, CQUAD8, CTRIAR, CQUADR)
         * maxShear/vonMises support
-      * solid elements (CTETRA, CPENTA, CHEXA)
+      * real/complex solid elements (CTETRA, CPENTA, CHEXA)
    * nonlinear stress/strain
       * CQUAD4, CTRIA3, CROD, CONROD, CTUBE, CTETRA
    * element strain energy support (limited)
- * automated printing of tables
+ * printing of most F06 tables
+
+# v0.6 Features
+ * nearly the same as v0.7, but without:
+   * vectorization
+
  
 ## Limitations
  * no SORT2 support (only SORT1)
- * *skippedCards.out* (run *test_op2 op2Name.op2*) shows the results that were skipped
  * limited thermal support (only temperature)
  * no heat flux
  * no applied forces
  * limited nonlinear/hyperelastic element support (e.g. SOL 106, SOL 129)
- * VERY limited frequency support
- * see <A href="https://pynastran.googlecode.com/svn/tags/0.4.0/op2_reading.txt"> v0.4 OP2 Support</A>
 
 ## Results Table
 The following tables are supported, unless otherwise stated.
@@ -74,25 +83,70 @@ GRID,1,0,1.,2.,3.
 $ rest of bulk data deck
 ```
 
+# v0.7 Getting Started
+On the command line type:
+```
+>>> test_op2 -f fem.op2 > test.out
+```
+This will read the op2 and print an F06 of the OP2 results to `fem.test_op2.f06` (`fem.f06.out` in v0.6)
 
-# Getting Started
-First install pyNastran v0.6 and on the command line type:
+
+## v0.7 Help
+In order to quickly test whether pyNastran can read an OP2, the `test_op2` script may be used.  The v0.7 options are:
 ```
->>> test_op2 fem.op2 > test.out
+>> F:\work\pyNastran\pyNastran_master\pyNastran>test_op2 --help
+
+Usage:
+test_op2 [-q] [-b] [-f] [-z] [-t] [-s <sub>] [-x <arg>]... OP2_FILENAME
+  test_op2 -h | --help
+  test_op2 -v | --version
+
+Tests to see if an OP2 will work with pyNastran 0.7.0.
+
+Positional Arguments:
+  OP2_FILENAME         Path to OP2 file
+
+Options:
+  -b, --binarydebug    Dumps the OP2 as a readable text file (default=False)
+  -q, --quiet          Suppresses debug messages (default=False)
+  -f, --write_f06      Writes the f06 to fem.test_op2.f06 (default=True)
+  -z, --is_mag_phase   F06 Writer writes Magnitude/Phase instead of
+                       Real/Imaginary (still stores Real/Imag); (default=False)
+  -s <sub>, --subcase  Specify one or more subcases to parse; (e.g. 2_5)
+  -t, --vector         Vectorizes the results (default=True)
+  -x <arg>, --exclude  Exclude specific results
+  -h, --help           Show this help message and exit
+  -v, --version        Show program's version number and exit
 ```
 
-The "hardest" test would be the following:
-```
->>> test_op2 -fgw fem.op2 > test.out
-```
-This will read all sections of the op2, print out a copy of the geometry to fem.bdf.out, and print an F06 of the majority of the OP2 results to fem.f06.out
+| Call | Description 
+|-------|------------
+| test_op2 fem.op2             | extracts non-vectorized results
+| test_op2 -t fem.op2          | extracts non-vectorized results
+| test_op2 -f fem.op2          | extracts non-vectorized results; writes fem.test_op2.f06
+| test_op2 -ft fem.op2         | extracts vectorized results; writes fem.test_op2.f06
+| test_op2 -b fem.op2          | saves an ASCII file of the OP2 data
+| test_op2 -ftz fem.op2        | writes fem.test_op2.f06 with magnitude/phase
+| test_op2 -f -x ctria3_stress | extracts all results, except ctria3_stress; writes fem.test_op2.f06
+| test_op2 -f -x ctria3_stress -x cquad4_stress | extracts all results, except for ctria3_stress & cquad4_stress; writes fem.test_op2.f06
+| test_op2 -f -s 2   | extracts subcase 2 results; writes fem.test_op2.f06
+| test_op2 -f -s 2_5 | extracts subcase 2 and 5 results; writes fem.test_op2.f06
 
-This following will run the model and print out all the results to the screen.
-Additional options can be seen by typing:
+Options may be mixed and matched.  Also, the following statements are equivalent:
+```
+>>> test_op2 -f -t fem.op2
+>>> test_op2 -ft fem.op2
+>>> test_op2 -tf fem.op2
+>>> test_op2 --write_f06 --vector fem.op2
+```
+Also, note the geometry writing options have been removed as geometry parsing support is poor.
+
+## v0.6 Help
+The v0.6 options are:
 ```
 >> test_op2 --help
 
-usage: test_op2-script.py [-h] [-q] [-g] [-w] [-f] [-v] op2FileName
+usage: test_op2 [-h] [-q] [-g] [-w] [-f] [-v] op2FileName
 
 Tests to see if an OP2 will work with pyNastran.
 
@@ -108,7 +162,7 @@ optional arguments:
   -v, --version   show program version number and exits
 ```
 
-# Using the OP2 Reader 
+## Using the OP2 Reader (v0.6)
 
 ```python
 from pyNastran.op2.op2 import OP2
