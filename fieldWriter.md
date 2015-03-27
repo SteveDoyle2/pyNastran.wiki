@@ -39,6 +39,8 @@ can lose 4+ digits of precision for reasonably sized floats.  The following tabl
 |   `-1.2E+00`     |   `-1.234-0`          |   `-1.23456`  |  `-1.23456` 
 |   `-1.2E-03`     |   `-1.234-3`          |   `-.000123`  |  `-1.234-3` 
 
+pyNastran prefers float values over hard to read exponential notation.
+
 ## Version 0.7
 Try it this way:
 ```python
