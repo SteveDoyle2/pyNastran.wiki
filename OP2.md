@@ -54,7 +54,7 @@ Besides the instantiation and `model.read_op2(op2_filename)` vs. `model.readOP2(
 
 Data members for non-vectorized objects are the same in v0.6 and v0.7.  This is largely just an issue of splitting objects to improve data extraction.
 
-In order to take advantage of vectorization, your code will be need to be updated beyond data object names.
+In order to take advantage of vectorization, your code will be need to be updated beyond just data object names.
 
 |     v0.7      |   v0.6    |
 :----------------:|:------------:
@@ -298,7 +298,7 @@ model.set_transient_times(times)
 
 # reads a specified file
 # vectorized=True reads the vectorized results when available and uses ~20% of the memory
-# vectorized=True uses the v0.6 objects
+# vectorized=False uses the v0.6 objects
 model.read_op2(op2_filename, vectorized=False)
 
 # opens a GUI file dialog
@@ -378,10 +378,55 @@ iSubcase = 200
 EID     eType     strains
 10001  CELAS1          0 
 10002  CELAS2          0 
-
-
-
 ```
+## Static Table (Vectorized)
+From `test_op2 -ft solid_bending.op2`, we have the following output...
+```
+C:\work\pyNastran_v0.7\models\solid_bending>test_op2 -t solid_bending.op2
+
+---stats for solid_bending.op2---
+op2.displacements[1]
+  type=RealDisplacementArray nnodes=72
+  data: [t1, t2, t3, r1, r2, r3] shape=[1, 72, 6] dtype=float32
+  gridTypes
+  lsdvmns = [1]
+
+op2.spcForces[1]
+  type=RealSPCForcesArray nnodes=72
+  data: [t1, t2, t3, r1, r2, r3] shape=[1, 72, 6] dtype=float32
+  gridTypes
+  lsdvmns = [1]
+
+op2.ctetra_stress[1]
+  type=RealSolidStressArray nelements=186 nnodes=930
+  nodes_per_element=5 (including centroid)
+  eType, cid
+  data: [1, nnodes, 10] where 10=[oxx, oyy, ozz, txy, tyz, txz, o1, o2, o3, von_mises]
+  data.shape = (1, 930, 10)
+  element types: CTETRA
+  lsdvmns = [1]
+```
+The output gives most of the information a developer would need to use the OP2 objects.
+
+We could also read this as:
+```ptyhon
+from pyNastran.op2.op2 import OP2
+
+model = OP2()
+model.read_op2(op2_filename)
+isubcase = 1
+subcase1_ctetra_stress = model.ctetra_stress[isubcase]
+```
+`op2.ctetra_stress[1]` indicates the `model` data member and the subcase ID.  Every vectorized object has a `self._times` memboer, and a `self.data` member.  The `solid_bending.op2` model has 1 "time" (it's a static result), 186 elements, and 930 total nodes.  Each element has 5 nodes.  Additionally there are 10 results within `self.data`, and it has the shape of `[1, nnodes, 10]`.  The von Mises stress is the final column in `self.data`, so we can find the max von mises stress for all the elements using:
+```python
+subcase1_ctetra_stress.data[0, :, 9].max()
+```
+
+If this was a dynamic (time, frequency, load step, etc.) result, we'd get the max von Mises stress at each time for the CTETRA elementsby typing:
+```python
+subcase1_ctetra_stress.data[itime, :, 9].max()
+```
+
 ## Static Tables (Non-Vectorized)
 All static tables follow this format, so if you can access results from this example, you can access results from any static table.  
 
@@ -440,7 +485,8 @@ is_curvature = stressSubcase1.isCurvature() # returns True/False
 is_transient = stressSubcase1.isTransient # returns True/False
 
 ```
-## Non-Vectorized Transient Table
+
+## Transient Table (Non-Vectorized)
 ```python
 
 # If stress looked like this instead...
@@ -459,22 +505,22 @@ dt = 0.0249999985099
 
 # I'll use the transient version instead (print still works the same)
 # only accessing the data changes
-for isubcase,stress_case in model.plateStress.items():
+for isubcase, stress_case in model.plateStress.items():
     print stress_case
-    for dt,oxxs in sorted(stress_case.oxx.items()):
+    for dt, oxxs in sorted(stress_case.oxx.items()):
         msg += '%s = %s\n' %(stress_case.dataCode['name'],dt)
         for eid, oxx_nodes in sorted(oxxs.items()):
             eType = stress_case.eType[eid]
             for nid in sorted(oxx_nodes):
                 for iLayer in range(len(self.oxx[dt][eid][nid])):
-                    fd    = stressCase.fiberCurvature[dt][eid][nid][iLayer]
-                    oxx   = stressCase.oxx[   dt][eid][nid][iLayer]
-                    oyy   = stressCase.oyy[   dt][eid][nid][iLayer]
-                    txy   = stressCase.txy[   dt][eid][nid][iLayer]
-                    angle = stressCase.angle[ dt][eid][nid][iLayer]
-                    major = stressCase.majorP[dt][eid][nid][iLayer]
-                    minor = stressCase.minorP[dt][eid][nid][iLayer]
-                    ovm   = stressCase.ovmShear[dt][eid][nid][iLayer]
+                    fd    = stress_case.fiberCurvature[dt][eid][nid][iLayer]
+                    oxx   = stress_case.oxx[   dt][eid][nid][iLayer]
+                    oyy   = stress_case.oyy[   dt][eid][nid][iLayer]
+                    txy   = stress_case.txy[   dt][eid][nid][iLayer]
+                    angle = stress_case.angle[ dt][eid][nid][iLayer]
+                    major = stress_case.majorP[dt][eid][nid][iLayer]
+                    minor = stress_case.minorP[dt][eid][nid][iLayer]
+                    ovm   = stress_case.ovmShear[dt][eid][nid][iLayer]
 
 # NOTE:  dataCode contains important information about the case that
 # was analyzed (e.g. loadSet, method, the name of the "transient"
