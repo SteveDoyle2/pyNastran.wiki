@@ -64,8 +64,8 @@ card = print_card_8(fields)
 Writing the fields gets even harder if you try to write a multi-line card.  You have to worry about the leading spaces on the 2nd line.  In pyNastran, the `print_card_8` method does it for you:
 ```python
 # error prone way
-card  = 'CHEXA   %8i%8i%8i%8i%8i%8i%8i%8i\n' %(eid, pid, n1, n2, n3, n4, n5, n6)
-card += '        %8i%8i\n'                   %(n7, n8)
+card  = 'CHEXA   %8i%8i%8i%8i%8i%8i%8i%8i\n' % (eid, pid, n1, n2, n3, n4, n5, n6)
+card += '        %8i%8i\n'                   % (n7, n8)
 
 # the return lines are added automatically
 fields = ['CHEXA', eid, pid, n1, n2, n3, n4, n5, n6, n7, n8]
