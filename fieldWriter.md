@@ -72,7 +72,7 @@ fields = ['CHEXA', eid, pid, n1, n2, n3, n4, n5, n6, n7, n8]
 card = print_card_8(fields)
 ```
 
-New to `v0.7` is the `print_card_16` and `print_card_double` methods.  You need to be careful about using `print_card_double` because only specific cards (e.g. `GRID`, `COORDx`, `FORCE`/`MOMENT`/`LOAD`, and `TABLEx`) cards support it.  Elements, materials and other cards do not.
+New to `v0.7` is the `print_card_16` and `print_card_double` methods.  You need to be careful about using `print_card_double` because only specific cards (e.g. `GRID`, `COORDx`, `FORCE`/`MOMENT`/`LOAD`, `TABLEx`, and `DMIx`) cards support it.  Elements, materials and other cards do not.
 
 For example,
 
