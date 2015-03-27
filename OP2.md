@@ -417,7 +417,7 @@ model.read_op2(op2_filename)
 isubcase = 1
 subcase1_ctetra_stress = model.ctetra_stress[isubcase]
 ```
-`op2.ctetra_stress[1]` indicates the `model` data member and the subcase ID.  Every vectorized object has a `self._times` memboer, and a `self.data` member.  The `solid_bending.op2` model has 1 "time" (it's a static result), 186 elements, and 930 total nodes.  Each element has 5 nodes.  Additionally there are 10 results within `self.data`, and it has the shape of `[1, nnodes, 10]`.  The von Mises stress is the final column in `self.data`, so we can find the max von mises stress for all the elements using:
+`op2.ctetra_stress[1]` indicates the `model` data member and the subcase ID.  Every vectorized object has a `self._times` member, and a `self.data` member.  The `solid_bending.op2` model has 1 "time" (it's a static result), with 186 elements and 5 nodes per element.  An output CTETRA4/10 element has 5 nodes (4 corner nodes + 1 centroid), so a total of `5*180` rows/nodes are in the matrix.  Additionally there are 10 results within `self.data`, and it has the shape of `[1, nnodes, 10]`.  The von Mises stress is the final column in `self.data`, so we can find the max von Mises stress for all the elements using:
 ```python
 subcase1_ctetra_stress.data[0, :, 9].max()
 ```
