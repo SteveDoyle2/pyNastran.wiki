@@ -1,7 +1,7 @@
 ###### Usage of the Op2 Reader
 
 
-## This page is very out of date...and will be updated slowly.
+## This page is in progress...and will be updated slowly.
 
 # Introduction
 
@@ -9,10 +9,9 @@ This is how the version 0.6-0.7 OP2 reading software works.  Make sure you insta
 
 # v0.7 Features
  * multiple subcases
- * ability to set list of subcases to extract using set_subcases
- * extract specific times from a transient solution using set_transient_times
- * optional vectorization of data arrays to cut memory usage by ~75%
- * lots of transient/static results
+ * ability to set list of subcases to extract
+ * extract specific times from a transient solution
+ * static/transient/frequency/loadstep based results
    * displacements (real/complex)
    * temperature
    * eigenvectors (real/complex)
@@ -24,7 +23,7 @@ This is how the version 0.6-0.7 OP2 reading software works.  Make sure you insta
       * real/complex beam (CBEAM)
       * real/complex shear (CSHEAR)
       * real/complex bush (CBUSH, CBUSH1D)
-      * real/complex plate (CQUAD4 bilinear, CQUAD4 centroidal, CTRIA3, CTRIA6, CQUAD8, CQUAD, CTRIAR, CQUADR)
+      * real/complex plate (CQUAD4 bilinear, CQUAD4 centroidal, CTRIA3, CTRIA6, CQUAD8, CTRIAR, CQUADR)
         * maxShear/vonMises, fiberDistance/plateCurvature support
       * real/complex composite plate (CQUAD4 centroidal, CTRIA3, CTRIA6, CQUAD8, CTRIAR, CQUADR)
         * maxShear/vonMises support
@@ -34,42 +33,105 @@ This is how the version 0.6-0.7 OP2 reading software works.  Make sure you insta
    * element strain energy support (limited)
  * printing of most F06 tables
 
-# v0.6 Features
- * nearly the same as v0.7, but without:
-   * vectorization
-
+# New features in v0.7
+ * Vectorization support
+ * Superelement support
+ * results limiting (e.g. get only CTETRA stress, but not CPENTA stress)
+ * Reduced memory usage in F06 writing
+ * Removal of memory hogging `__repr__` (print) messages in favor of an object summary
+ * optional vectorization of data arrays to cut memory usage by ~75%
  
 ## Limitations
  * no SORT2 support (only SORT1)
+   * most OP2 tables are written in SORT1 regardless of the BDF request
  * limited thermal support (only temperature)
  * no heat flux
  * no applied forces
  * limited nonlinear/hyperelastic element support (e.g. SOL 106, SOL 129)
 
-## Results Table
-The following tables are supported, unless otherwise stated.
+## Upgrading from v0.6 to v0.7
+Besides the instantiation and `model.read_op2(op2_filename)` vs. `model.readOP2()`, the important differences focus on object reorganization.  Objects have been split apart to make vectorization easier and minimize OP2 data members (e.g. not have one set of variables for vectorization and another set for non-vectorization).
 
- Result Type | BDF Line | F06/OP2 Table
- ----------- | -------- | --------------
- Displacement       | DISPLACEMENT=ALL  | OUG 
- Velocity           | VELOCITY=ALL      | OUG 
- Acceleration       | ACCELERATION=ALL  | OUG  
- Eigenvector        | DISPLACEMENT/VECTOR=ALL  | OUG 
- Temperature        | THERMAL=ALL       | OUG 
- Eigenvalue Order   | ESE=ALL           | LAMA
- SPC Forces         | SPCFORCES=ALL     | OQG 
- MPC Forces         | MPCFORCES=ALL     | OQG 
- Grid Point Forces  | GPFORCE=ALL       | OGF 
- Applied Forces     | ???               | OGP 
- Load Vector        | ???               | OGP 
- Stress             | STRESS=ALL        | OES 
- Strain             | STRAIN=ALL        | OES 
- Element Strain Energy | ESE=ALL ???    | OEE  
- Forces             | FORCE/ELFORCE=ALL | OEF (not supported)
- Heat Flux          | FLUX=ALL          | OEF (not supported) 
+Data members for non-vectorized objects are the same in v0.6 and v0.7.  This is largely just an issue of splitting objects to improve data extraction.
+
+In order to take advantage of vectorization, your code will be need to be updated beyond data object names.
+
+|     v0.7      |   v0.6    |
+:----------------:|:------------:
+| **Rods** |
+| crod_stress   | rodStress |
+| conrod_stress |     -     |
+| ctube_stress  |     -     |
+| ctube_strain  | rodStrain |
+| crod_strain   |     -     |
+| conrod_strain |     -     |
+|||
+| **Bars** |
+| cbar_stress  | barStress  |
+| cbar_strain  | barStrain  |
+| **Beams** |
+| cbeam_stress | beamStress |
+| cbeam_strain | beamStrain |
+|||
+| **Plates** |
+| ctria3_stress | plateStress |
+| ctria6_stress |      -      |
+| ctriar_stress |      -      |
+| cquad4_stress |      -      |
+| cquad8_stress |      -      |
+| cquadr_stress |      -      |
+|||
+| ctria3_strain | plateStrain |
+| ctria6_strain |      -      |
+| ctriar_strain |      -      |
+| cquad4_strain |      -      |
+| cquad8_strain |      -      |
+| cquadr_strain |      -      |
+|||
+| **Composite Plates** |
+| ctria3_composite_stress | compositePlateStress |
+| ctria6_composite_stress |      -      |
+| ctriar_composite_stress |      -      |
+| cquad4_composite_stress |      -      |
+| cquad8_composite_stress |      -      |
+| cquadr_composite_stress |      -      |
+|||
+| ctria3_composite_strain | compositePlateStrain |
+| ctria6_composite_strain |      -      |
+| ctriar_composite_strain |      -      |
+| cquad4_composite_strain |      -      |
+| cquad8_composite_strain |      -      |
+| cquadr_composite_strain |      -      |
+|||
+| **Solids** |
+| ctetra_stress| solidStress  |
+| cpenta_stress|      -       |
+| chexa_stress |      -       |
+|||
+| ctetra_strain| solidStrain  |
+| cpenta_strain|      -       |
+| chexa_strain |      -       |
+| **Shear** |
+| cshear_stress | shearStress  |
+| cshear_strain | shearStrain  |
+| **Springs** |
+| celas1_stress  | springStress  |
+| celas2_stress  |      -        |
+| celas3_stress  |      -        |
+| celas4_stress  |      -        |
+| celas1_strain  | springStrain  |
+| celas2_strain  |      -        |
+| celas3_strain  |      -        |
+| celas4_strain  |      -        |
+| **Bushing** |
+| cbush_strain   | bushStress  |
+| cbush1d_strain |      -      |
+| cbush_strain   | bushStrain  |
+| cbush1d_strain |      -      |
 
 
-# Making an OP2
+
+## Making an OP2
 If you cant make an op2, check your bdf:
 ```
 CEND
@@ -83,15 +145,68 @@ GRID,1,0,1.,2.,3.
 $ rest of bulk data deck
 ```
 
-# v0.7 Getting Started
+## Getting Started with the OP2 class
+Before creating a script to use the OP2 class, you should test an op2 to verify that pyNastran will work on your model
 On the command line type:
 ```
 >>> test_op2 -f fem.op2 > test.out
+>>> test_op2 -ft fem.op2 > test_vectorized.out
 ```
 This will read the op2 and print an F06 of the OP2 results to `fem.test_op2.f06` (`fem.f06.out` in v0.6)
 
+A sample output for a non-vectorized result is:
+```
+C:\work\pyNastran_v0.7\models\solid_bending>test_op2 solid_bending.op2
 
-## v0.7 Help
+---stats for solid_bending.op2---
+op2.displacements[1]
+  type=RealDisplacement ngrids=72
+  translations, rotations, gridTypes
+  lsdvmns = [1]
+
+op2.spcForces[1]
+  type=RealSPCForces ngrids=72
+  translations, rotations, gridTypes
+  lsdvmns = [1]
+
+op2.ctetra_stress[1]
+  type=RealSolidStress nelements=186
+  eType, cid, oxx, oyy, ozz, txy, tyz, txz, o1, o2, o3, ovmShear
+  elementTypes: CTETRA4
+  lsdvmns = [1]
+```
+
+A sample output for a vectorized result is:
+```
+C:\work\pyNastran_v0.7\models\solid_bending>test_op2 -t solid_bending.op2
+
+---stats for solid_bending.op2---
+op2.displacements[1]
+  type=RealDisplacementArray nnodes=72
+  data: [t1, t2, t3, r1, r2, r3] shape=[1, 72, 6] dtype=float32
+  gridTypes
+  lsdvmns = [1]
+
+op2.spcForces[1]
+  type=RealSPCForcesArray nnodes=72
+  data: [t1, t2, t3, r1, r2, r3] shape=[1, 72, 6] dtype=float32
+  gridTypes
+  lsdvmns = [1]
+
+op2.ctetra_stress[1]
+  type=RealSolidStressArray nelements=186 nnodes=930
+  nodes_per_element=5 (including centroid)
+  eType, cid
+  data: [1, nnodes, 10] where 10=[oxx, oyy, ozz, txy, tyz, txz, o1, o2, o3, von_mises]
+  data.shape = (1, 930, 10)
+  element types: CTETRA
+  lsdvmns = [1]
+```
+All objects that are vectorized have a type of `___Array`, so `RealSolidStress` is not vectorized, while `RealSolidStressArray` is.
+
+The statistics of the model may be queried using the `model.get_op2_stats()` method.
+
+## test_op2 (v0.7)
 In order to quickly test whether pyNastran can read an OP2, the `test_op2` script may be used.  The v0.7 options are:
 ```
 >> F:\work\pyNastran\pyNastran_master\pyNastran>test_op2 --help
@@ -141,10 +256,10 @@ Options may be mixed and matched.  Also, the following statements are equivalent
 ```
 Also, note the geometry writing options have been removed as geometry parsing support is poor.
 
-## v0.6 Help
+## test_op2 (v0.6)
 The v0.6 options are:
 ```
->> test_op2 --help
+>>> test_op2 --help
 
 usage: test_op2 [-h] [-q] [-g] [-w] [-f] [-v] op2FileName
 
@@ -162,12 +277,42 @@ optional arguments:
   -v, --version   show program version number and exits
 ```
 
-## Using the OP2 Reader (v0.6)
-
+## Using the OP2 Reader (v0.7)
 ```python
 from pyNastran.op2.op2 import OP2
 
-op2Obj = OP2('fem.op2', makeGeom=False, debug=False, log=None)
+model = OP2(log=None, debug=False)
+# the OP2 filename is loaded
+# log is None (dummy logger) or a python logging module object
+# see http://docs.python.org/library/logging.html
+# debug=True prints error messages
+
+# limits reading to subcase 100 & 204; be careful with SOL 200,
+# it may ONLY has 1 subcase, despite analyzing 2 cases
+model.set_subcases([100, 204])
+
+# limits reading of transient results (good for large models)
+# the nearest times will be found, if no time is close, the time will be skipped
+times = {100:[0.1,0.2,0.3,1.0], 204:[] }  # 1:[]=all (just like setSubcases)
+model.set_transient_times(times)
+
+# reads a specified file
+# vectorized=True reads the vectorized results when available and uses ~20% of the memory
+# vectorized=True uses the v0.6 objects
+model.read_op2(op2_filename, vectorized=False)
+
+# opens a GUI file dialog
+model.read_op2(vectorized=True)
+
+# write the f06
+model.write_f06(f06_filename)
+```
+
+## Using the OP2 Reader (v0.6)
+```python
+from pyNastran.op2.op2 import OP2
+
+model = OP2('fem.op2', makeGeom=False, debug=False, log=None)
 # the OP2 filename is loaded
 # makeGeom=True is required in order to write out the BDF
 # debug=True prints error messages
@@ -176,24 +321,24 @@ op2Obj = OP2('fem.op2', makeGeom=False, debug=False, log=None)
 
 # limits reading to subcase 100 & 204; be careful with SOL 200,
 # it may ONLY has 1 subcase, despite analyzing 2 cases
-op2.setSubcases([100,204])
+model.setSubcases([100, 204])
 
 # limits reading of transient results (good for large models)
 # the nearest times will be found, if no time is close, the time will be skipped
 times = {100:[0.1,0.2,0.3,1.0], 204:[] }  # 1:[]=all (just like setSubcases)
-op2.setTransientTimes(times)  # added in v0.4
+model.setTransientTimes(times)
 
 # read the OP2
-op2Obj.readOP2()
+model.readOP2()
 
 # writes the bdf if makeGeom is True, otherwise the file is empty
-op2Obj.writeBDFAsPatran('fem.bdf.out')
+model.writeBDFAsPatran('fem.bdf.out')
 
 # print the results as an F06 (not supported across all results)
-print op2Obj.writeF06(f06Name) # added in v0.4
+print model.writeF06(f06_filename)
 
 # lets print the results
-print op2Obj.printResults() # prints ALL results from ALL tables
+print model.printResults() # prints ALL results from ALL tables
 
 # It prints the following formatted results
 ---ALL RESULTS---
@@ -237,7 +382,7 @@ EID     eType     strains
 
 
 ```
-# Static Table
+## Static Tables (Non-Vectorized)
 All static tables follow this format, so if you can access results from this example, you can access results from any static table.  
 
 ```python
@@ -252,50 +397,50 @@ EID     eType   nodeID  iLayer  curvature        oxx        oyy        txy     m
 
 # "C" for nodeID means Centroid.
 # if nodeID was a number, that would refer to the actual node ID
-# iLayer=1,2 for an isotropic material means Z1/Z2 (Top Half/Bottom Half).
+# iLayer=1, 2 for an isotropic material means Z1/Z2 (Top Half/Bottom Half).
 
 
 # lets print all the plate stress only (static loading only)
 # and then print oxx and ovm (x-stress and von mises stress)
 # you can use this instead to process the data (e.g. calculate margins)
 # generally all tables follow this pattern
-for iSubcase,stressCase in op2Obj.plateStress.items():
-    print stressCase
-    for eid,oxxNodes in sorted(stressCase.oxx.items()):
-        eType = stressCase.eType[eid]
-        for nid in sorted(oxxNodes):
-            for iLayer in range(len(stressCase.oxx[eid][nid])):
-                fd    = stressCase.fiberCurvature[eid][nid][iLayer] # fiber/curvature
-                oxx   = stressCase.oxx[eid][nid][iLayer]
-                oyy   = stressCase.oyy[eid][nid][iLayer]
-                txy   = stressCase.txy[eid][nid][iLayer]
-                angle = stressCase.angle[eid][nid][iLayer]
-                major = stressCase.majorP[eid][nid][iLayer]
-                minor = stressCase.minorP[eid][nid][iLayer]
-                ovm   = stressCase.ovmShear[eid][nid][iLayer] # VonMises/MaxShear
+for isubcase, stress_case in model.plateStress.items():
+    print stress_case
+    for eid, oxx_nodes in sorted(stress_case.oxx.items()):
+        eType = stress_case.eType[eid]
+        for nid in sorted(oxx_nodes):
+            for iLayer in range(len(stress_case.oxx[eid][nid])):
+                fd    = stress_case.fiberCurvature[eid][nid][iLayer] # fiber/curvature
+                oxx   = stress_case.oxx[eid][nid][iLayer]
+                oyy   = stress_case.oyy[eid][nid][iLayer]
+                txy   = stress_case.txy[eid][nid][iLayer]
+                angle = stress_case.angle[eid][nid][iLayer]
+                major = stress_case.majorP[eid][nid][iLayer]
+                minor = stress_case.minorP[eid][nid][iLayer]
+                ovm   = stress_case.ovmShear[eid][nid][iLayer] # VonMises/MaxShear
 
 
 # To get ONLY plate stress for subcase 1:
-stressSubcase1 = op2Obj.plateStress[1]
+stress_subcase1 = model.plateStress[1]
 
 # to check if the results contains Von Mises Stress or max Shear Stress
 # look at the printout or in code...
 # NOTE:  this will be consistent across the entire subcase
-isVM = stressSubcase1.isVonMises() # returns True/False
-isMaxShear = stressSubcase1.isMaxShear() # returns True/False
+is_von_mises = stressSubcase1.isVonMises() # returns True/False
+is_max_shear = stressSubcase1.isMaxShear() # returns True/False
 
 # to check if the results contains Fiber / Curvature (composites only)
 # look at the printout or in code...
-isFiber = stressSubcase1.isFiberDistance() # returns True/False
-isCurvature = stressSubcase1.isCurvature() # returns True/False
+is_fiber = stressSubcase1.isFiberDistance() # returns True/False
+is_curvature = stressSubcase1.isCurvature() # returns True/False
 
 # we know by looking at the printout or by knowing what was run, but we
 # can also query the object to find out if is transient stress or not; 
 # this works for all result objects
-isTransient = stressSubcase1.isTransient # returns True/False
+is_transient = stressSubcase1.isTransient # returns True/False
 
 ```
-# Transient Table
+## Non-Vectorized Transient Table
 ```python
 
 # If stress looked like this instead...
@@ -314,13 +459,13 @@ dt = 0.0249999985099
 
 # I'll use the transient version instead (print still works the same)
 # only accessing the data changes
-for iSubcase,stressCase in op2Obj.plateStress.items():
-    print stressCase
-    for dt,oxxs in sorted(stressCase.oxx.items()):
-        msg += '%s = %s\n' %(stressCase.dataCode['name'],dt)
-        for eid,oxxNodes in sorted(oxxs.items()):
-            eType = stressCase.eType[eid]
-            for nid in sorted(oxxNodes):
+for isubcase,stress_case in model.plateStress.items():
+    print stress_case
+    for dt,oxxs in sorted(stress_case.oxx.items()):
+        msg += '%s = %s\n' %(stress_case.dataCode['name'],dt)
+        for eid, oxx_nodes in sorted(oxxs.items()):
+            eType = stress_case.eType[eid]
+            for nid in sorted(oxx_nodes):
                 for iLayer in range(len(self.oxx[dt][eid][nid])):
                     fd    = stressCase.fiberCurvature[dt][eid][nid][iLayer]
                     oxx   = stressCase.oxx[   dt][eid][nid][iLayer]
@@ -339,7 +484,7 @@ for iSubcase,stressCase in op2Obj.plateStress.items():
 
 
 ```
-# More Result Tables
+## More Result Tables (Non-Vectorized)
 ```python
 
 iSubcase = 1
@@ -444,7 +589,7 @@ dt = 0
 ```
 
 
-# Table Data
+## Table Data (Non-Vectorized)
 
 Static Tables
  * Temperature
@@ -465,7 +610,7 @@ Transient Tables
 The tables are organized into cascading dictionaries with the final value being a float unless otherwise noted.  
 
 ### Notes
- * In order to get the static table, drop the *[dt]* term from the transient table. 
+ * In order to get the static table, drop the **[dt]** term from the transient table. 
  * The actual name of dt can be found by extracting the object.dataCode['name'] string.
  * eType means element Type
  * eid means element ID
@@ -590,3 +735,25 @@ The list of data members in the various results:
       * txz[dt][eid][nid]
       * ovmShear[dt][eid][nid]
 ```
+
+## Results Table
+The following tables are supported, unless otherwise stated.
+
+ Result Type | BDF Line | F06/OP2 Table
+ ----------- | -------- | --------------
+ Displacement       | DISPLACEMENT=ALL  | OUG 
+ Velocity           | VELOCITY=ALL      | OUG 
+ Acceleration       | ACCELERATION=ALL  | OUG  
+ Eigenvector        | DISPLACEMENT/VECTOR=ALL  | OUG 
+ Temperature        | THERMAL=ALL       | OUG 
+ Eigenvalue Order   | ESE=ALL           | LAMA
+ SPC Forces         | SPCFORCES=ALL     | OQG 
+ MPC Forces         | MPCFORCES=ALL     | OQG 
+ Grid Point Forces  | GPFORCE=ALL       | OGF 
+ Applied Forces     | ???               | OGP 
+ Load Vector        | ???               | OGP 
+ Stress             | STRESS=ALL        | OES 
+ Strain             | STRAIN=ALL        | OES 
+ Element Strain Energy | ESE=ALL ???    | OEE  
+ Forces             | FORCE/ELFORCE=ALL | OEF (not supported)
+ Heat Flux          | FLUX=ALL          | OEF (not supported) 
