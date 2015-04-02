@@ -1,7 +1,5 @@
 ###### Walkthrough of how to install the project
 
-## There is some serious dust on this page, so beware...Google Code's section will be more accurate if you're installing v0.6.
-
 # Introduction
  * pyNastran is an easy package to install once you have the required Python modules.  It's a pure Python package so you shouldn't have too many problems.
  * The OP4 reader is a bit harder to get working, but is an optional package that requires building of C code in addition to requiring Cython.  Assuming you can build one of the sample Cython examples, it'll work.  As it requires extra work (and breaks the auto-documentation), it is no longer distributed, but may be installed for "developers".  See Google Code for info on how to install it.
