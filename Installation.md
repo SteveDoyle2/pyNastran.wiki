@@ -43,7 +43,7 @@ That said, pyNastran's package requirements are at least 1 year old at the time 
 
 ## Install pyNastran
  * Navigate to pyNastran directory on the command line.  The `setup.py` file should exist in the current directory.
- * run `python setup_user.py develop` to install pyNastran.  Don't type `python setup.py install` (for v0.6).
+ * run `python setup_user.py develop` or `python setup_user.py install` to install pyNastran.
 
 Enjoy!
 
