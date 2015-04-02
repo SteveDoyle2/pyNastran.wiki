@@ -1,5 +1,7 @@
 ###### Welcome to the pyNastran wiki!
 
+Note the wiki refers to the most current released version (v0.6.1) unless noted.
+
 # Overview
 The pyNastran software interfaces to Nastran's complicated input and output files and provides a simplified interface to read/edit/write the various files.  The software is compatible currently being used on Windows, Linux, and Mac.
 
