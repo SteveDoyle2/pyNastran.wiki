@@ -8,7 +8,7 @@ This section discusses the BDF class and how to use it.  Make sure you read the 
 ```python
 from pyNastran.bdf.bdf import BDF
 
-mesh = BDF(debug=True,log=None)
+mesh = BDF(debug=True, log=None)
 # instantiates the class with the default set of cards
 # debug - prints messages
 # log   - if you pass in a python logging object that will be used
@@ -18,10 +18,10 @@ mesh.cardsToRead = set(['GRID','CQUAD4','PSHELL','MAT1','CORD2R'])
 # not required, but lets you limit the cards
 # if there's a problem with one
 
-node100 = ['GRID',id,cp,x,y,z,cd,ps,seid]
+node100 = ['GRID', id, cp, x, y, z, cd, ps, seid]
 # Note that None may be used for default values
 
-mesh.add_card(node100,'GRID')  # adds the new GRID card to the bdf
+mesh.add_card(node100, 'GRID')  # adds the new GRID card to the bdf
 
 mesh.read_bdf(bdfFileIn, include_dir=None, xref=True) # reads the bdf
 # include_dir lets you append path information onto the include files
@@ -109,8 +109,8 @@ for cid,coord in sorted(model.coords.items()):
 
 #----------------
 #Method 2 - using built-in methods
-f.write(model.write_nodes())
-f.write(model.write_coords())
+f.write(model._write_nodes())
+f.write(model._write_coords())
 ```
 
 ## 2.  Print the Element ID and associated Node and Property to an Output File
