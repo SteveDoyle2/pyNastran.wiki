@@ -1,83 +1,73 @@
-###### Walkthrough of how to install the project
+###### Explanation of License
 
-# Introduction
- * pyNastran is a very easy package to install once you have the required Python modules.  It's a pure Python package so no one should really be having too many problems.
- * The OP4 reader is a bit harder to get working, but is an optional package that requires building of C code in addition to requiring Cython.  Assuming you can build one of the sample Cython examples, it'll work.
- * It is recommended that all users install pyNastran as developers.
+## License
+ * pyNastran uses a [LGPL](http://www.gnu.org/licenses/lgpl-3.0.en.html) license.
 
-# User Overview
- * Install Python 2.6, 2.7, 3.1 or 3.2
- * Install numpy, scipy, vtk, wxPython (Python 2.x)
- * Install numpy, scipy, distribute (Python 3.x)
- * Install Cython for OP4 support
- * Download the latest pyNastran release
- * Extract the zip file
- * Navigate to pyNastran directory on the command line
- * run **python setup.py develop** to install the package
- * run **python setup.py test** to run the tests.  All should pass
- * run **make** in the **pyNastran/op4** directory
+# GNU LESSER GENERAL PUBLIC LICENSE
 
-# Install Procedure - User
+Version 3, 29 June 2007
 
-## Download Python
-The software has been tested with Python 2.7 and Python 3.2.
+Copyright © 2007 Free Software Foundation, Inc. <http://fsf.org/>
 
-I use *Python(x,y)-2.7.2.1*, but it shouldn't matter too much as long as your versions of numpy/scipy are consistent.  Python 2.6 and 2.7 are both fine, but the code uses a few features that aren't available in Python 2.5.
+Everyone is permitted to copy and distribute verbatim copies of this license document, but changing it is not allowed.
 
- * [Python(x,y)](http://code.google.com/p/pythonxy/wiki/Welcome Python(x,y)]
- * [scipy 0.9.0](http://scipy.org/)
- * [numpy 1.6.1](http://numpy.org/)
- * [vtk 5.8.0](http://www.vtk.org/VTK/resources/software.html) (for the GUI)
- * [wxPython 2.8.12.0](http://wxpython.org/download.php#stable) (for the GUI)
- * [distribute_setup.py](http://pypi.python.org/pypi/distribute) (for Python 3.x)
- * [matplotlib 1.1.0](http://matplotlib.sourceforge.net/) (version 0.5+, for plotting)
- * [Cython 0.15.1](http://cython.org/) (for OP4 support)
+This version of the GNU Lesser General Public License incorporates the terms and conditions of version 3 of the GNU General Public License, supplemented by the additional permissions listed below.
 
-## Install Python C compiler & Cython
- * [Microsoft Visual Studio 2008](http://wiki.tiker.net/PyCuda/Installation/Windows).  The version of Visual Studio is important as Python is built against MSVC 2008.  Don't worry, it's free.
- * Linux/Mac: Install gcc
- * Open a command prompt / terminal
- * run **easy_install cython==0.15.1** to install Cython
+## 0. Additional Definitions.
 
-## Download Distribute_Setup.py (Python 3.x ONLY)
- * Download [http://pypi.python.org/pypi/distribute distribute_setup.py] to replace setuptools.  pyNastran needs it to run setup.py.
+As used herein, “this License” refers to version 3 of the GNU Lesser General Public License, and the “GNU GPL” refers to version 3 of the GNU General Public License.
 
-## Download pyNastran
- * Click the downloads page and download the most recent [version](http://code.google.com/p/pynastran/downloads/list)
+“The Library” refers to a covered work governed by this License, other than an Application or a Combined Work as defined below.
 
-## Install pyNastran
- * Navigate to pyNastran directory on the command line
- * run **python setup.py develop** to install pyNastran.  Don't type **python setup.py install**
- * run **python setup.py test** to run the tests.  Make sure all of them pass.
+An “Application” is any work that makes use of an interface provided by the Library, but which is not otherwise based on the Library. Defining a subclass of a class defined by the Library is deemed a mode of using an interface provided by the Library.
 
-## Install OP4 Reader
- * Navigate to pyNastran/op4 directory on the command line
+A “Combined Work” is a work produced by combining or linking an Application with the Library. The particular version of the Library with which the Combined Work was made is also called the “Linked Version”.
 
-### Windows
- * run **make** to install the OP4 code
- * if that doesn't work, try **python setup.py build_ext --inplace**
+The “Minimal Corresponding Source” for a Combined Work means the Corresponding Source for the Combined Work, excluding any source code for portions of the Combined Work that, considered in isolation, are based on the Application, and not on the Linked Version.
 
-Enjoy!
+The “Corresponding Application Code” for a Combined Work means the object code and/or source code for the Application, including any data and utility programs needed for reproducing the Combined Work from the Application, but excluding the System Libraries of the Combined Work.
 
-# Developer Overview
- * Install Python
- * Install numpy, scipy, matplotlib, vtk, PyQt4 / wxPython
- * install Sphinx, GraphViz (for documentation
- * Install Cython (if you want OP4 support)
- * Use subversion to checkout pyNastran
- * Navigate to pyNastran directory on the command line
- * run *python setup.py develop* to install the package
+## 1. Exception to Section 3 of the GNU GPL.
 
- * Note: The GUI requires PyQt4, but the BDF, OP2, F06, and OP4 have support for either wxPython or PyQt4 to select a file explicitly.
- * [PyQt4](http://www.riverbankcomputing.com/software/pyqt/download)
+You may convey a covered work under sections 3 and 4 of this License without being bound by section 3 of the GNU GPL.
 
-# Install Procedure - Developer
+## 2. Conveying Modified Versions.
 
-## Install Subversion
- * download install [Subversion](http://tortoisesvn.net/)
- * checkout the code (see the subversion website if you need help) and the [Source](http://code.google.com/p/pynastran/source/checkout)
+If you modify a copy of the Library, and, in your modifications, a facility refers to a function or data to be supplied by an Application that uses the facility (other than as an argument passed when the facility is invoked), then you may convey a copy of the modified version:
 
+ * a) under this License, provided that you make a good faith effort to ensure that, in the event an Application does not supply the function or data, the facility still operates, and performs whatever part of its purpose remains meaningful, or
+ * b) under the GNU GPL, with none of the additional permissions of this License applicable to that copy.
 
-## Create the Documentation
- * Navigate to pyNastran directory on the command line
- * run sphinx to generate the documentation
+## 3. Object Code Incorporating Material from Library Header Files.
+
+The object code form of an Application may incorporate material from a header file that is part of the Library. You may convey such object code under terms of your choice, provided that, if the incorporated material is not limited to numerical parameters, data structure layouts and accessors, or small macros, inline functions and templates (ten or fewer lines in length), you do both of the following:
+
+ * a) Give prominent notice with each copy of the object code that the Library is used in it and that the Library and its use are covered by this License.
+ * b) Accompany the object code with a copy of the GNU GPL and this license document.
+
+## 4. Combined Works.
+
+You may convey a Combined Work under terms of your choice that, taken together, effectively do not restrict modification of the portions of the Library contained in the Combined Work and reverse engineering for debugging such modifications, if you also do each of the following:
+
+* a) Give prominent notice with each copy of the Combined Work that the Library is used in it and that the Library and its use are covered by this License.
+* b) Accompany the Combined Work with a copy of the GNU GPL and this license document.
+* c) For a Combined Work that displays copyright notices during execution, include the copyright notice for the Library among these notices, as well as a reference directing the user to the copies of the GNU GPL and this license document.
+* d) Do one of the following:
+ * 0) Convey the Minimal Corresponding Source under the terms of this License, and the Corresponding Application Code in a form suitable for, and under terms that permit, the user to recombine or relink the Application with a modified version of the Linked Version to produce a modified Combined Work, in the manner specified by section 6 of the GNU GPL for conveying Corresponding Source.
+ * 1) Use a suitable shared library mechanism for linking with the Library. A suitable mechanism is one that (a) uses at run time a copy of the Library already present on the user's computer system, and (b) will operate properly with a modified version of the Library that is interface-compatible with the Linked Version.
+* e) Provide Installation Information, but only if you would otherwise be required to provide such information under section 6 of the GNU GPL, and only to the extent that such information is necessary to install and execute a modified version of the Combined Work produced by recombining or relinking the Application with a modified version of the Linked Version. (If you use option 4d0, the Installation Information must accompany the Minimal Corresponding Source and Corresponding Application Code. If you use option 4d1, you must provide the Installation Information in the manner specified by section 6 of the GNU GPL for conveying Corresponding Source.)
+
+## 5. Combined Libraries.
+
+You may place library facilities that are a work based on the Library side by side in a single library together with other library facilities that are not Applications and are not covered by this License, and convey such a combined library under terms of your choice, if you do both of the following:
+
+* a) Accompany the combined library with a copy of the same work based on the Library, uncombined with any other library facilities, conveyed under the terms of this License.
+* b) Give prominent notice with the combined library that part of it is a work based on the Library, and explaining where to find the accompanying uncombined form of the same work.
+
+## 6. Revised Versions of the GNU Lesser General Public License.
+
+The Free Software Foundation may publish revised and/or new versions of the GNU Lesser General Public License from time to time. Such new versions will be similar in spirit to the present version, but may differ in detail to address new problems or concerns.
+
+Each version is given a distinguishing version number. If the Library as you received it specifies that a certain numbered version of the GNU Lesser General Public License “or any later version” applies to it, you have the option of following the terms and conditions either of that published version or of any later version published by the Free Software Foundation. If the Library as you received it does not specify a version number of the GNU Lesser General Public License, you may choose any version of the GNU Lesser General Public License ever published by the Free Software Foundation.
+
+If the Library as you received it specifies that a proxy can decide whether future versions of the GNU Lesser General Public License shall apply, that proxy's public statement of acceptance of any version is permanent authorization for you to choose that version for the Library.
