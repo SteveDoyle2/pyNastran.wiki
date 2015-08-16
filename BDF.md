@@ -23,15 +23,15 @@ node100 = ['GRID',id,cp,x,y,z,cd,ps,seid]
 
 mesh.add_card(node100,'GRID')  # adds the new GRID card to the bdf
 
-mesh.readBDF(bdfFileIn,includeDir=None,xref=True) # reads the bdf
-# includeDir lets you append path information onto the include files
+mesh.read_bdf(bdfFileIn, include_dir=None, xref=True) # reads the bdf
+# include_dir lets you append path information onto the include files
 # xref=True links up nodes, elements, properties, materials
 # to make it easier to reference data
 
-mesh.writeBDF(bdfFileOut) # writes the bdf
+mesh.write_bdf(bdfFileOut) # writes the bdf
 
 # writes the bdf with the properties and elements interspersed
-mesh.writeBDFAsPatran(bdfFileOut2) 
+mesh.write_bdf(bdfFileOut2, interspersed=True)
 
 
 c1 = mesh.Coord(1) # gets coordinate system 1
@@ -85,8 +85,8 @@ Check out the DeveloperDocs for more detail on the specific method that was impl
 from pyNastran.bdf.bdf import BDF
 
 model = BDF()
-model.readBDF('model.bdf',xref=True)
-f = open('junk.out','wb')
+model.read_bdf('model.bdf', xref=True)
+f = open('junk.out', 'wb')
 
 #Method 1 - using objects
 
@@ -125,11 +125,11 @@ for pid,prop in sorted(model.properties.items()):
     f.write(prop)
 
 # Method 2 - using built-in method
-f.write(model.write_elements_properties())
+f.write(model._write_elements_properties())
 
 # Method 3 - using built-in methods
-f.write(model.write_elements())
-f.write(model.write_properties())
+f.write(model._write_elements())
+f.write(model._write_properties())
 ```
 
 ## 3.  Print the Element ID and its Configuration (e.g. CQUAD4, CTRIA3, etc.) to an Output File
@@ -145,7 +145,7 @@ for eid,element in sorted(model.elements.items()):
 ## 4.  Given a Node, get the Elements Attached to that Node
 ```python
 # assume node 8101
-nidToEidsMap = model.getNodeIDToElementIDsMap() # doesnt support 0d/1d elements yet
+nidToEidsMap = model.get_node_id_to_element_ids_map() # doesnt support 0d/1d elements yet
 eids = nidToEidsMap[8101]
 
 # convert to elements instead of element IDs
@@ -160,7 +160,7 @@ print "elements =\n ",elements
 ## 5.  Creating a List of Elements based on a Property ID
 ```python
 # assume pid=5
-pidToEidsMap = model.getPropertyIDToElementIDsMap()
+pidToEidsMap = model.get_property_id_to_element_ids_map()
 eids5  = pidToEidsMap[5]
 eids10 = pidToEidsMap[10]
 
@@ -176,8 +176,8 @@ for eid in eids10:
 ## 6.  Create a List of Elements based on a Material ID
 ```python
 # assume you want the eids for material 10
-pidToEidsMap = model.getPropertyIDToElementIDsMap()
-midToPidsMap = model.getMaterialIDToPropertyIDsMap()
+pidToEidsMap = model.get_property_id_to_element_ids_map()
+midToPidsMap = model.get_material_id_to_property_ids_map()
 
 pids10 = midToPidsMap[10]
 
