@@ -13,7 +13,7 @@ The Graphical User Interface (GUI) looks like:
 
 ![GUI](https://github.com/SteveDoyle2/pynastran/blob/master/pyNastran/gui/qt.png)
 
-The v0.7 GUI (coming soon) will also have a sidebar and transient support.  Until then, the Control+L option will cycle results for static cases.
+The v0.7 GUI also has a sidebar and transient support.
 
 # Running the GUI
 On the command line:
