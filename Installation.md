@@ -23,7 +23,7 @@ v0.6 was mainly tested against Python 2.7 and Python 3.2.  v0.7 was mainly teste
 
 I recommend [Anaconda Python](https://store.continuum.io/cshop/anaconda/), but [WinPython](http://winpython.sourceforge.net/) and base [Python](https://www.python.org/downloads/) with the unofficial [Windows binaries](http://www.lfd.uci.edu/~gohlke/pythonlibs/) are also good choices.  Make sure to get 64-bit Python, so memory usage becomes a non-issue.  It shouldn't matter too much as long as your packages versions (e.g. numpy/scipy) are consistent.  Python 2.6, 2.7, 3.2, 3.3, and 3.4 should be fine.
 
-That said, pyNastran's package requirements are at least 1 year old at the time of release.  If you require an older version, try changing version requirements in `setup_yser.py`.  It shouldn't be that different, but pyNastran does make use of numpy's "new" axis option in `numpy.linalg.norm`, so .
+That said, pyNastran's package requirements are at least 1 year old at the time of release.  If you require an older version, try changing version requirements in `setup_user.py`.  It shouldn't be that different, but pyNastran does make use of numpy's "new" axis option in `numpy.linalg.norm`, so .
 
 #### Additional packages:
  * [scipy](http://scipy.org/)
