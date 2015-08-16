@@ -9,8 +9,8 @@ Mass is usually the minimization goal in most optimization problems.
 pyNastran handles most elements/properties.
 ```python
 bdf = BDF()
-bdf.readBDF(bdf_filename)
-(mass, cg, I) = bdf.MassProperties()
+bdf.read_bdf(bdf_filename)
+(mass, cg, I) = bdf.mass_properties()
 (Ixx, Iyy, Izz, Ixy, Ixz, Iyz) = I
 (xCG, yCG, zCG) = cg
 
@@ -22,7 +22,7 @@ mass = bdf.Mass()
 pyNastran can be used in an optimization process.
 ```python
 bdf = BDF()
-bdf.readBDF(bdf_filename)
+bdf.read_bdf(bdf_filename)
 
 # double the thickness on pshell pid=10
 p10 = bdf.Property(10)
@@ -40,7 +40,7 @@ n=0
 p.layers[n][1] *= 3  # [mid, t, sout, ge]  1->t
 
 # write out the model
-bdf.writeBDF(bdf_filename_out)
+bdf.write_bdf(bdf_filename_out)
 ```
 See the [Developer Docs](https://github.com/SteveDoyle2/pynastran/wiki/DeveloperDocs) for more information on how to interface with a BDF.
 
@@ -68,9 +68,9 @@ Now we call the code to update the model.  Note that variable names are NOT case
 
 dict_of_vars = {'oneK': 2000.}
 bdf = BDF()
-bdf.setDynamicSyntax(dict_of_vars)
-bdf.readBDF(bdf_filename_in)
-bdf.writeBDF(bdf_filename_out)
+bdf.set_dynamic_syntax(dict_of_vars)
+bdf.read_bdf(bdf_filename_in)
+bdf.write_bdf(bdf_filename_out)
 
 ---new---
 FORCE    1       9       0      2000.   1.       0.      0.
