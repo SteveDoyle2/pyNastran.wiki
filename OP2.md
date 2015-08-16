@@ -1,11 +1,8 @@
 ###### Usage of the Op2 Reader
 
-
-## This page is in progress...and will be updated slowly.
-
 # Introduction
 
-This is how the version 0.6-0.7 OP2 reading software works.  Make sure you install the software first!  See [Installation](https://github.com/SteveDoyle2/pyNastran/wiki/Installation) Guide for instructions.
+This is how the version 0.6-0.7 OP2 reading software works.  See [Installation](https://github.com/SteveDoyle2/pyNastran/wiki/Installation) Guide for install instructions.
 
 # v0.7 Features
  * multiple subcases
