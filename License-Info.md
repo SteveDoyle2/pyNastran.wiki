@@ -3,6 +3,8 @@
 ## License
  * pyNastran uses a [LGPL](http://www.gnu.org/licenses/lgpl-3.0.en.html) license.
 
+The pyNastran GUI uses a LGPL licensed PyQt because it is for an open-source project.  However, for businesses the pyNastran GUI uses a [GPL](http://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html) license because [PyQt](https://www.riverbankcomputing.com/commercial/license-faq) uses a GPL license for businesses.  **This is NOT a commercial friendly license.**  If you're a business, you can pay money to avoid the GPL license.  [PySide](http://pyside.github.io/docs/pyside/) is an alternative implementation of Qt that is not GPL, but the GUI does not support it.  I've been unable to make the GUI load properly with PySide, but there is certainly that possibility.
+
 # GNU LESSER GENERAL PUBLIC LICENSE
 
 Version 3, 29 June 2007
