@@ -71,6 +71,41 @@ rho = material1.rho  # density
 mass = L*(A*rho+nsm)  # gets the mass; equivalent to element1.Mass()
 ```
 
+## Using the `add_card` method
+
+Often you'll want to dynamically build a deck.  In this example we'll split all the shells and put them into separate property regions, but use the properties from the original shell as the starting point for the optimization.
+```
+model = BDF()
+
+# read all the grids
+model.read_bdf(bdf_filename, xref=False)
+
+out = model.get_cards_ids_by_card_type(['CTRIA3', 'CQUAD4'])
+pid = max(model.properties) + 1
+for etype in ['CTRIA3', 'CQUAD4']:
+    for eid in out[etype]:
+        elem = model.elements[eid]
+        elem.pid = pid
+        old_property = model.properties[pid]
+
+        ## one way to add cards (using the initial property_id)
+        #model.properties[pid] = deepcopy(old_property)
+
+        ## using `add_card` to create a more complicated, type checked value for the thickness
+        t = 2.0 * old_property.Thickness()
+        card = ['PSHELL', pid, t]
+        model.add_card(card, 'PSHELL, is_list=True)
+
+        ## we could also have used is_list=False where we pass a list of strings
+        ## where each string represents 8 fields
+        # card = ['PSHELL,%s,%s' % (pid, t)]
+        #model.add_card(card, 'PSHELL, is_list=False)
+        pid += 1
+
+# cross reference the model outside of the read_bdf method
+model.cross_reference()
+```
+
 So in short (assuming it works on your model), cross-referencing is really nice and lets you make use of the true functionality of the software.
 
 ## Why Cross Referencing Fails
