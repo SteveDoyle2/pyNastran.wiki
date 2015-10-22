@@ -136,3 +136,65 @@ If you're having issues, you should update the driver for your graphics card, es
 Issues include:
   1. the backfaces of elements not being colored
   2. the GUI not working
+
+# v0.8-dev
+
+This section is a work in progress.
+
+## Features (v0.8)
+
+Many new features have been added in v0.8.
+ - nodal/element-based results at the same time
+ - results may be shown alongside geometry
+ - attach multiple OP2 files
+ - displacement/eigenvectors now shown as a deformation (real)
+ - SPC/MPC/RBE constraints viewable
+   - can edit properties (e.g. color/opacity/size) using `Edit Geometry Properties...` on the `View` menu
+   - additional points may be added with the `-u` option
+   - bar/beam element orientation vectors
+ - attach custom CSV (comma-delimited) or .txt (space/tab-delimited) files as either node-based or element-based results
+ - legend is much more robust
+ - clipping customization menu
+ - save view menu
+ - supports SPOINTs
+ - improved scripting
+ - edges flippable from menu now
+
+
+# Running the GUI
+On the command line:
+
+
+```
+>>> pyNastranGUI
+
+To view the options:
+>>> pyNastranGUI --help
+
+  pyNastranGUI [-f FORMAT] [-i INPUT] [-o OUTPUT...]
+                  [-s SHOT] [-m MAGNIFY]
+                  [-g GSCRIPT] [-p PSCRIPT]
+                  [-u POINTS_FNAME...]
+                  [-q]
+  pyNastranGUI -h | --help
+  pyNastranGUI -v | --version
+
+Options:
+  -h, --help                        show this help message and exit
+  -f FORMAT, --format FORMAT  format type (cart3d, lawgs, nastran, panair,
+                                           plot3d, stl, tetgen, usm3d)
+  -i INPUT, --input INPUT           path to input file
+  -o OUTPUT, --output OUTPUT        path to output file
+  -g GSCRIPT, --geomscript GSCRIPT  path to geometry script file (runs before load geometry)
+  -p PSCRIPT, --postscript PSCRIPT  path to post script file (runs after load geometry)
+  -s SHOT, --shots SHOT             path to screenshot (only 1 for now)
+  -m MAGNIFY, --magnify             how much should the resolution on a picture be magnified (default=1)
+  -u POINTS_FNAME, --user_points POINTS_FNAME  add user specified points to an alternate grid (repeatable)
+  -q, --quiet                       prints debug messages (default=True)
+  -v, --version                     show program's version number and exit
+```
+
+The standard way to run the code:
+```
+pyNastranGUI -f nastran -i model.bdf -o model1.op2 -o model2.op2
+```
