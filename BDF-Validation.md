@@ -125,17 +125,19 @@ If it's still failing, you probably are have:
   * the include files are too complicated (Nastran allows include files to be referenced from any previously referenced directory).  pyNastran only references from the base input file.  Stick all your include files in the same folder.
   * you're missing cards
 
-# v0.8
+# v0.8-dev
+
+This section is still in progress.
 
 ```
 C:\Users\Steve>test_bdf --help
 
 Usage:
-  test_bdf [-q] [-x] [-p] [-c] [-L] [-f] BDF_FILENAME
+  test_bdf [-q] [-x] [-p] [-c] [-L]      [-f] BDF_FILENAME
   test_bdf [-q] [-x] [-p] [-c] [-L] [-d] [-f] BDF_FILENAME
   test_bdf [-q] [-x] [-p] [-c] [-L] [-l] [-f] BDF_FILENAME
-  test_bdf [-q] [-p] [-r] [-f] BDF_FILENAME
-  test_bdf [-q] [-x] [-p] [-s] [-f] BDF_FILENAME
+  test_bdf [-q]      [-p] [-r]           [-f] BDF_FILENAME
+  test_bdf [-q] [-x] [-p]           [-s] [-f] BDF_FILENAME
   test_bdf -h | --help
   test_bdf -v | --version
 
