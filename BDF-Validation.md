@@ -124,3 +124,46 @@ If it's still failing, you probably are have:
   * an unsupported card in your deck
   * the include files are too complicated (Nastran allows include files to be referenced from any previously referenced directory).  pyNastran only references from the base input file.  Stick all your include files in the same folder.
   * you're missing cards
+
+# v0.8
+
+```
+C:\Users\Steve>test_bdf --help
+
+Usage:
+  test_bdf [-q] [-x] [-p] [-c] [-L] [-f] BDF_FILENAME
+  test_bdf [-q] [-x] [-p] [-c] [-L] [-d] [-f] BDF_FILENAME
+  test_bdf [-q] [-x] [-p] [-c] [-L] [-l] [-f] BDF_FILENAME
+  test_bdf [-q] [-p] [-r] [-f] BDF_FILENAME
+  test_bdf [-q] [-x] [-p] [-s] [-f] BDF_FILENAME
+  test_bdf -h | --help
+  test_bdf -v | --version
+
+Positional Arguments:
+  BDF_FILENAME   path to BDF/DAT/NAS file
+
+Options:
+  -q, --quiet    prints debug messages (default=False)
+  -x, --xref     disables cross-referencing and checks of the BDF.
+                  (default=False -> on)
+  -p, --punch    disables reading the executive and case control decks in the BDF
+                 (default=False -> reads entire deck)
+  -c, --check    disables BDF checks.  Checks run the methods on
+                 every element/property to test them.  May fails if a
+                 card is fully not supported (default=False)
+  -l, --large    writes the BDF in large field, single precision format (default=False)
+  -d, --double   writes the BDF in large field, double precision format (default=False)
+  -L, --loads    Disables forces/moments summation for the different subcases (default=False)
+  -r, --reject   rejects all cards with the appropriate values applied (default=False)
+  -s, --stop     Stop after first read/write (default=False)
+  -h, --help     show this help message and exit
+  -v, --version  show program's version number and exit
+```
+
+`test_bdf` is useful for quickly finding out if your deck has a cross-reference error, which may not be caught by Nastran (often leading to segfaults).  It's also useful in testing to see if your specific set of cards handle large/double precison in Nastran (and that the code doesn't have a bug).
+
+The standard test is:
+
+```test_bdf model.bdf```
+
+which will read the model checking your field values, cross-reference the model, validate the methods for the various cards (e.g. Area, DEQATN format), write the model, read it back in, compare it to the original, and calculate mass/forces/moments for all the subcases.
