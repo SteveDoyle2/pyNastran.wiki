@@ -298,6 +298,12 @@ model.set_transient_times(times)
 # vectorized=False uses the v0.6 objects
 model.read_op2(op2_filename, vectorized=False)
 
+# limit the results that will be requested
+# names correspond to output data variable (e.g. model.displacements) except for:
+# - stress, strain, element_forces
+# which all you to get all of a certain result type
+model.set_results(['displacements', 'stress'])
+
 # opens a GUI file dialog
 model.read_op2(vectorized=True)
 
@@ -800,3 +806,81 @@ The following tables are supported, unless otherwise stated.
  Element Strain Energy | ESE=ALL ???    | OEE  
  Forces             | FORCE/ELFORCE=ALL | OEF (not supported)
  Heat Flux          | FLUX=ALL          | OEF (not supported) 
+
+# v0.8-dev
+
+This section is a work in progress.
+
+## v0.8 Features
+ - full OP2 vectorization (almost done)
+ - Much improved NX Nastran support
+ - support for some SORT2 tables
+ - Much, much faster read speed (~20x...could need to test)
+ - better handling of optimization tables
+ - proper handling of `DISP=ALL` instead of just `DISP(PLOT,SORT1,REAL)=ALL`
+ - **non-vectorized support has been removed** because vectorized reading is so much faster.  Note that some v0.7 objects were not vectorized and these will are updated in v0.8
+
+## test_op2 (v0.8-dev)
+In order to quickly test whether pyNastran can read an OP2, the `test_op2` script may be used.  The v0.7 options are:
+```
+>> F:\work\pyNastran\pyNastran_master\pyNastran>test_op2 --help
+
+Usage:
+test_op2 [-q] [-b] [-c] [-g] [-w] [-f] [-o] [-z] [-w] [-s <sub>] [-x <arg>]... OP2_FILENAME
+  test_op2 -h | --help
+  test_op2 -v | --version
+
+Tests to see if an OP2 will work with pyNastran 0.8.0
+
+Positional Arguments:
+  OP2_FILENAME         Path to OP2 file
+
+Options:
+  -b, --binarydebug     Dumps the OP2 as a readable text file
+  -c, --disablecompare  Doesn't do a validation of the vectorized result
+  -q, --quiet           Suppresses debug messages [default: False]
+  -f, --write_f06       Writes the f06 to fem.test_op2.f06
+  -z, --is_mag_phase    F06 Writer writes Magnitude/Phase instead of
+                        Real/Imaginary (still stores Real/Imag); [default: False]
+  -s <sub>, --subcase   Specify one or more subcases to parse; (e.g. 2_5)
+  -w, --is_sort2        Sets the F06 transient to SORT2
+  -x <arg>, --exclude   Exclude specific results
+  -h, --help            Show this help message and exit
+  -v, --version         Show program's version number and exit
+
+
+Options:
+  -b, --binarydebug    Dumps the OP2 as a readable text file (default=False)
+  -q, --quiet          Suppresses debug messages (default=False)
+  -f, --write_f06      Writes the f06 to fem.test_op2.f06 (default=True)
+  -z, --is_mag_phase   F06 Writer writes Magnitude/Phase instead of
+                       Real/Imaginary (still stores Real/Imag); (default=False)
+  -s <sub>, --subcase  Specify one or more subcases to parse; (e.g. 2_5)
+  -x <arg>, --exclude  Exclude specific results
+  -h, --help           Show this help message and exit
+  -v, --version        Show program's version number and exit
+```
+
+| Call | Description 
+|-------|------------
+| test_op2 fem.op2             | extracts results
+| test_op2 -t fem.op2          | extracts results
+| test_op2 -f fem.op2          | extracts results; writes fem.test_op2.f06
+| test_op2 -ft fem.op2         | extracts results; writes fem.test_op2.f06
+| test_op2 -b fem.op2          | saves an ASCII file of the OP2 data
+| test_op2 -fz fem.op2         | writes fem.test_op2.f06 with magnitude/phase
+| test_op2 -f -x ctria3_stress | extracts all results, except ctria3_stress; writes fem.test_op2.f06
+| test_op2 -f -x ctria3_stress -x cquad4_stress | extracts all results, except for ctria3_stress & cquad4_stress; writes fem.test_op2.f06
+| test_op2 -f -s 2   | extracts subcase 2 results; writes fem.test_op2.f06
+| test_op2 -f -s 2_5 | extracts subcase 2 and 5 results; writes fem.test_op2.f06
+
+Options may be mixed and matched.  Also, the following statements are equivalent:
+```
+>>> test_op2 -fzw fem.op2
+>>> test_op2 -zwf fem.op2
+>>> test_op2 -fzw fem.op2
+>>> test_op2 --write_f06 --is_mag_phase --is_sort2 fem.op2
+```
+Also, note
+ - the geometry writing options have been removed as geometry parsing support is poor
+ - the `-c` option is for test validation.  The default `test_op2` without the `-c` reads the OP2 twice.  The `-c` option will give you the speed you'll see with your own code.
