@@ -253,27 +253,6 @@ Options may be mixed and matched.  Also, the following statements are equivalent
 ```
 Also, note the geometry writing options have been removed as geometry parsing support is poor.
 
-## test_op2 (v0.6)
-The v0.6 options are:
-```
->>> test_op2 --help
-
-usage: test_op2 [-h] [-q] [-g] [-w] [-f] [-v] op2FileName
-
-Tests to see if an OP2 will work with pyNastran.
-
-positional arguments:
-  op2FileName     path to OP2 file
-
-optional arguments:
-  -h, --help      show this help message and exit
-  -q, --quiet     Prints debug messages (default=True)
-  -g, --geometry  Reads the OP2 for geometry, which can be written out
-  -w, --writeBDF  Writes the bdf to fem.bdf.out
-  -f, --writeF06  Writes the f06 to fem.f06.out
-  -v, --version   show program version number and exits
-```
-
 ## Using the OP2 Reader (v0.7)
 ```python
 from pyNastran.op2.op2 import OP2
@@ -815,7 +794,7 @@ This section is a work in progress.
  - full OP2 vectorization (almost done)
  - Much improved NX Nastran support
  - support for some SORT2 tables
- - Much, much faster read speed (~20x...could need to test)
+ - Much, much faster read speed (~500x..verify)
  - better handling of optimization tables
  - proper handling of `DISP=ALL` instead of just `DISP(PLOT,SORT1,REAL)=ALL`
  - **non-vectorized support has been removed** because vectorized reading is so much faster.  Note that some v0.7 objects were not vectorized and these will are updated in v0.8
