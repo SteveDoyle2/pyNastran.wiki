@@ -1,7 +1,7 @@
 ##### Downloads
 
 ###### Current
- * [v0.7_dev standalone GUI Windows](http://sourceforge.net/projects/pynastran/files/?source=navbar)
+ * [v0.8_dev standalone GUI Windows; 2016/1/14](https://sourceforge.net/projects/pynastran/files/latest/download)
  * [v0.7.2 Python 2.7/3](https://github.com/SteveDoyle2/pyNastran/releases)
 
 ###### Deprecated
