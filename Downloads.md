@@ -2,10 +2,11 @@
 
 ###### Current
  * [v0.7_dev standalone GUI Windows](http://sourceforge.net/projects/pynastran/files/?source=navbar)
- * [v0.6.1 Python 2.7](https://pynastran.googlecode.com/files/pyNastran_v0.6.1_py27.zip)
- * [v0.6.0 Python 3.2+](https://pynastran.googlecode.com/files/pyNastran_v0.6.0_py32.zip)
+ * [v0.7.2 Python 2.7/3](https://github.com/SteveDoyle2/pyNastran/releases)
 
 ###### Deprecated
+ * [v0.6.1 Python 2.7](https://pynastran.googlecode.com/files/pyNastran_v0.6.1_py27.zip)
+ * [v0.6.0 Python 3.2+](https://pynastran.googlecode.com/files/pyNastran_v0.6.0_py32.zip)
  * [v0.6.0 Python 2.7](https://pynastran.googlecode.com/files/pyNastran_v0.6.0_py27.zip)
  * [v0.5.0 Python 3.2+](https://pynastran.googlecode.com/files/pyNastran_v0.5.0_py3x.zip)
  * [v0.5.0 Python 2.7](https://pynastran.googlecode.com/files/pyNastran_v0.5.0_py2x.zip)
