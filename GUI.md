@@ -1,13 +1,13 @@
 ######Features of the Graphical User Interface
 
 # Setup Note
-Download the entire package from subversion or just the [GUI](https://sourceforge.net/projects/pynastran/files/?source=navbar) executable.
+Download the entire package from Github or just the [GUI](https://sourceforge.net/projects/pynastran/files/?source=navbar) executable.  This version corresponds to v0.8-dev and is documented below.
 
 If you download the source, make sure you follow the [Installation Guide](http://code.google.com/p/pynastran/wiki/InstallationGuide) and use **setup.py develop** and not **setup.py install**.  
 
 If you're using Python 3.x, the GUI will **not** work because [VTK](http://www.vtk.org/Wiki/VTK/Python_Wrapping_FAQ) does not support Python 3.
 
-# Introduction
+# Introduction (v0.7)
 
 The Graphical User Interface (GUI) looks like:
 
@@ -137,7 +137,7 @@ Issues include:
   1. the backfaces of elements not being colored
   2. the GUI not working
 
-# v0.8-dev
+# v0.8-dev Gui
 
 This section is a work in progress.
 
@@ -148,12 +148,12 @@ Many new features have been added in v0.8.
  - results may be shown alongside geometry
  - attach multiple OP2 files
  - displacement/eigenvectors now shown as a deformation (real)
- - SPC/MPC/RBE constraints viewable
+ - SPC/MPC/RBE constraints are viewable
    - can edit properties (e.g. color/opacity/size) using `Edit Geometry Properties...` on the `View` menu
    - additional points may be added with the `-u` option
    - bar/beam element orientation vectors
  - attach custom CSV (comma-delimited) or .txt (space/tab-delimited) files as either node-based or element-based results
- - legend is much more robust
+ - legend is more robust
  - clipping customization menu
  - save view menu
  - supports SPOINTs
