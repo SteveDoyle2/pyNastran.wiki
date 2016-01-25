@@ -1,6 +1,6 @@
 ###### Welcome to the pyNastran wiki!
 
-Note the wiki refers to the most current released version (v0.6.1) unless noted.
+Note the wiki refers to the most current released version (v0.7.2) unless noted.
 
 # Overview
 The pyNastran software interfaces to Nastran's complicated input and output files and provides a simplified interface to read/edit/write the various files.  The software is compatible currently being used on Windows, Linux, and Mac.
@@ -9,9 +9,7 @@ The **BDF reader/editor/writer** supports about 210 cards including coordinate s
 
 The **OP2 reader** supports static/transient/frequency results, which unless analyzing random responses this won't be a problem.  It also supports **F06 Writing** for most of the objects.  Results include: displacement, velocity, acceleration, temperature, eigenvectors, eigenvalues, SPC forces, MPC forces, grid point forces, load vectors, applied loads, strain energy, as well as stress and strain.
 
-The **F06 reader** works for simple problems, but it's still preliminary.  At this point, you should just use the OP2 reader.  It's faster, more robust, and supports more results.  The F06 reader is more used as a verification tool for the OP2 reader.
-
-The **Cython OP4 reader** supports ASCII and binary dense matrices.  The **Python OP4 reader** supports ASCII and binary sparse and dense matrices.
+The **Python OP4 reader** supports ASCII and binary sparse and dense matrices.
 
 A simple [GUI](https://github.com/SteveDoyle2/pynastran/wiki/GUI) has been developed that can view BDF models and display static stress results from the OP2.
 
@@ -83,5 +81,5 @@ A simple [GUI](https://github.com/SteveDoyle2/pynastran/wiki/GUI) has been devel
    * CQUAD4
 
 ## OP2 Limitations
- * only supports PARAM,POST,-1
+ * only supports PARAM,POST,-1/-2
  * Limited nonlinear and hyperelastic element support
