@@ -3,7 +3,7 @@
 # Setup Note
 Download the entire package from Github or just the [GUI](https://sourceforge.net/projects/pynastran/files/?source=navbar) executable.  This version corresponds to v0.8-dev and is documented below.
 
-If you download the source, make sure you follow the [Installation Guide](http://code.google.com/p/pynastran/wiki/InstallationGuide) and use **setup.py develop** and not **setup.py install**.  
+If you download the source (either v0.7.2 or v0.8-dev/masterr), make sure you follow the [Installation Guide](http://code.google.com/p/pynastran/wiki/InstallationGuide) and use **setup.py develop** and not **setup.py install**.  
 
 If you're using Python 3.x, the GUI will **not** work because [VTK](http://www.vtk.org/Wiki/VTK/Python_Wrapping_FAQ) does not support Python 3.
 
