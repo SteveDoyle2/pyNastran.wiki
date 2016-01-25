@@ -3,7 +3,6 @@
 # Introduction
  * pyNastran is an easy package to install once you have the required Python modules.  It's a pure Python package so you shouldn't have too many problems.
  * The OP4 reader is a bit harder to get working, but is an optional package that requires building of C code in addition to requiring Cython.  Assuming you can build one of the sample Cython examples, it'll work.  As it requires extra work (and breaks the auto-documentation), it is no longer distributed, but may be installed for "developers".
- * It is recommended that all users install pyNastran as developers for now as v0.7 is nearing completion and v0.6 is very old.
 
 # User Overview (v0.7)
  * Install Python 
