@@ -7,6 +7,8 @@ If you download the source (either v0.7.2 or v0.8-dev/master), make sure you fol
 
 If you're using Python 3.x with v0.7.2, the GUI will **not** work because [VTK](http://www.vtk.org/Wiki/VTK/Python_Wrapping_FAQ) does not support Python 3.  v0.8-dev supports Python 3.x.
 
+[Click here for more information regarding the v0.8-dev GUI](http://pynastran-git.readthedocs.io/en/latest/quick_start/gui.html).
+
 # Introduction (v0.7)
 
 The Graphical User Interface (GUI) looks like:
