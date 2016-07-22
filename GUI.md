@@ -1,13 +1,13 @@
 ######Features of the Graphical User Interface
 
 # Setup Note
-Download the entire package from Github or just the [GUI](https://sourceforge.net/projects/pynastran/files/?source=navbar) executable.  This version corresponds to v0.8-dev and is documented below.
+Download the entire package from Github or just the [GUI](https://sourceforge.net/projects/pynastran/files/?source=navbar) executable.  [Click here for more information regarding the v0.8-dev GUI](http://pynastran-git.readthedocs.io/en/latest/quick_start/gui.html).
 
 If you download the source (either v0.7.2 or v0.8-dev/master), make sure you follow the [Installation Guide](https://github.com/SteveDoyle2/pyNastran/wiki/Installation) and use **setup.py develop** and not **setup.py install**.  
 
 If you're using Python 3.x with v0.7.2, the GUI will **not** work because [VTK](http://www.vtk.org/Wiki/VTK/Python_Wrapping_FAQ) does not support Python 3.  v0.8-dev supports Python 3.x.
 
-[Click here for more information regarding the v0.8-dev GUI](http://pynastran-git.readthedocs.io/en/latest/quick_start/gui.html).
+
 
 # Introduction (v0.7)
 
@@ -138,65 +138,3 @@ If you're having issues, you should update the driver for your graphics card, es
 Issues include:
   1. the backfaces of elements not being colored
   2. the GUI not working
-
-# v0.8-dev Gui
-
-This section is a work in progress.
-
-## Features (v0.8)
-
-Many new features have been added in v0.8.
- - nodal/element-based results at the same time
- - results may be shown alongside geometry
- - attach multiple OP2 files
- - displacement/eigenvectors now shown as a deformation (real)
- - SPC/MPC/RBE constraints are viewable
-   - can edit properties (e.g. color/opacity/size) using `Edit Geometry Properties...` on the `View` menu
-   - additional points may be added with the `-u` option
-   - bar/beam element orientation vectors
- - attach custom CSV (comma-delimited) or .txt (space/tab-delimited) files as either node-based or element-based results
- - legend is more robust
- - clipping customization menu
- - save view menu
- - supports SPOINTs
- - improved scripting
- - edges flippable from menu now
-
-
-# Running the GUI
-On the command line:
-
-
-```
->>> pyNastranGUI
-
-To view the options:
->>> pyNastranGUI --help
-
-  pyNastranGUI [-f FORMAT] [-i INPUT] [-o OUTPUT...]
-                  [-s SHOT] [-m MAGNIFY]
-                  [-g GSCRIPT] [-p PSCRIPT]
-                  [-u POINTS_FNAME...]
-                  [-q]
-  pyNastranGUI -h | --help
-  pyNastranGUI -v | --version
-
-Options:
-  -h, --help                        show this help message and exit
-  -f FORMAT, --format FORMAT  format type (cart3d, lawgs, nastran, panair,
-                                           plot3d, stl, tetgen, usm3d)
-  -i INPUT, --input INPUT           path to input file
-  -o OUTPUT, --output OUTPUT        path to output file
-  -g GSCRIPT, --geomscript GSCRIPT  path to geometry script file (runs before load geometry)
-  -p PSCRIPT, --postscript PSCRIPT  path to post script file (runs after load geometry)
-  -s SHOT, --shots SHOT             path to screenshot (only 1 for now)
-  -m MAGNIFY, --magnify             how much should the resolution on a picture be magnified (default=1)
-  -u POINTS_FNAME, --user_points POINTS_FNAME  add user specified points to an alternate grid (repeatable)
-  -q, --quiet                       prints debug messages (default=True)
-  -v, --version                     show program's version number and exit
-```
-
-The standard way to run the code:
-```
-pyNastranGUI -f nastran -i model.bdf -o model1.op2 -o model2.op2
-```
