@@ -1,6 +1,8 @@
 ###### Walkthrough of how to install the project
 
 # Introduction
+ * [Click here for more information regarding the v0.8-dev Installation](http://pynastran-git.readthedocs.io/en/latest/quick_start/Installation.html).
+
  * pyNastran is an easy package to install once you have the required Python modules.  It's a pure Python package so you shouldn't have too many problems.
  * The OP4 reader is a bit harder to get working, but is an optional package that requires building of C code in addition to requiring Cython.  Assuming you can build one of the sample Cython examples, it'll work.  As it requires extra work (and breaks the auto-documentation), it is no longer distributed, but may be installed for "developers".
 
@@ -15,20 +17,10 @@
  * Navigate to pyNastran directory on the command line
  * run `python setup_user.py develop` to install the package
 
-# User Overview (v0.8-dev)
- * Install Python 
-    * v0.8 - Pyhton 2.7.7, 3.3-3.5
-      * Install numpy, scipy, pandas, vtk, pyQt4 (Python 2.x)
-      * Install numpy, scipy, pandas (Python 3.x)
-
- * Clone the latest pyNastran release from Github ([How to use Github](https://help.github.com/articles/cloning-a-repository/))
- * Navigate to pyNastran directory on the command line
- * run `python setup.py develop` to install the package
-
 # Install Procedure - User
 
 ## Download Python
-v0.7 was mainly tested against Python 2.7 and Python 3.4.  v0.8 was mainly tested against Python 2.7.8 and Python 3.5.
+v0.7 was mainly tested against Python 2.7 and Python 3.4.
 
 I recommend [Anaconda Python](https://store.continuum.io/cshop/anaconda/), but [WinPython](http://winpython.sourceforge.net/) and base [Python](https://www.python.org/downloads/) with the unofficial [Windows binaries](http://www.lfd.uci.edu/~gohlke/pythonlibs/) are also good choices.  Make sure to get 64-bit Python, so memory usage becomes a non-issue.  It shouldn't matter too much as long as your packages versions (e.g. numpy/scipy) are consistent.  Python 2.7.8, 3.3, and 3.4 should be fine.
 
@@ -41,7 +33,6 @@ That said, pyNastran's package requirements are tested with packages no older th
  * [wxPython](http://wxpython.org/download.php#stable) (for the GUI in v0.6; BDF/OP2/OP4 popups in v0.7)
  * [distribute_setup.py](http://pypi.python.org/pypi/distribute) (for Python 3.x)
  * [PyQt4](http://www.riverbankcomputing.com/software/pyqt/download)  (for the GUI in v0.7; BDF/OP2/OP4 popups in v0.7)
- * [pandas](http://pandas.pydata.org/) (optional way to use the OP2 in iPython; v0.8)
 
 ## Download Distribute_Setup.py (Python 3.x ONLY)
  * Download [distribute_setup.py](http://pypi.python.org/pypi/distribute) to replace setuptools.  pyNastran v0.7 needs it to run setup.py.
@@ -65,25 +56,3 @@ Enjoy!
  * run `python setup.py develop` or `python setup.py install` to install the package
 
  * **Note:** The GUI requires PyQt4, but the BDF, OP2, F06, and OP4 have support for either wxPython or PyQt4 to select a file explicitly.
-
-# Install Procedure - Developer
-
-## Install Git
- * download & install [Git](http://git-scm.com/downloads/guis).  There are multiple clients (I use `Github for Windows` combined with [TortoiseGit](https://code.google.com/p/tortoisegit/)).
- * checkout/clone the code by typing
-```
->>> git clone https://github.com/SteveDoyle2/pynastran
-```
-or using a GUI and cloning the project.
-
-To checkout a branch:
-```
->>> git.exe clone --branch v0.8 --progress -v "https://github.com/SteveDoyle2/pyNastran.git" "C:\work\pyNastran_v0.8"
-```
-
-If this seems hard, try TortoiseGit.  It's much easier.
-
-## Create the Documentation
- * Navigate to `pyNastran/docs_sphinx` directory on the command line
- * Follow the instructions in `README.txt`
- * run sphinx to generate the documentation or just use the [web docs](http://pynastran-git.readthedocs.org/en/latest/)
