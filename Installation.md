@@ -1,3 +1,5 @@
 ###### Walkthrough of how to install the project
 
- * [Click here for more information regarding the v0.8-dev Installation](http://pynastran-git.readthedocs.io/en/latest/quick_start/Installation.html).
+Click for more information regarding installation for:
+ * [v0.8.0](http://pynastran-git.readthedocs.io/en/v0.8.0/quick_start/Installation.html)
+ * [dev](http://pynastran-git.readthedocs.io/en/latest/quick_start/Installation.html)
